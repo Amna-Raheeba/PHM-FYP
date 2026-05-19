@@ -1,0 +1,151 @@
+sample_id,engine_id,cf_id,validity,proximity,sparsity,pred_rul_before,pred_rul_after,repair_actions
+1,1,1,1,0.020179,2,111.695,119.8426,Inspect thermal conditions and Check lubrication system
+2,1,2,1,0.019756,3,111.695,119.2679,Optimize operating conditions and Inspect compressor efficiency and Check fuel delivery system
+3,1,3,1,0.025325,2,111.695,121.0937,Check cooling system and Check fuel delivery system
+4,2,1,1,0.024859,3,119.6406,124.0041,Check combustion stability and Inspect thermal conditions and Inspect overall engine health
+5,2,2,1,0.027275,3,119.6406,123.2384,Check fuel delivery system and Adjust fuel mixture and Inspect exhaust system
+6,2,3,1,0.028401,3,119.6406,123.1786,Inspect turbine performance and Inspect airflow system and Inspect overall engine health
+7,3,1,1,0.018801,2,124.1247,127.4688,Inspect thermal conditions and Inspect exhaust system
+8,3,2,1,0.021088,2,124.1247,128.2336,Check fuel delivery system and Inspect airflow system
+9,3,3,1,0.020071,2,124.1247,128.0255,Adjust operational setting and Inspect thermal conditions
+10,4,1,1,0.021688,2,119.3577,125.5037,Inspect airflow system and Check vibration levels
+11,4,2,1,0.023433,3,119.3577,125.5814,Reduce engine load and Adjust fuel mixture and Check lubrication system
+12,4,3,1,0.037068,3,119.3577,125.3998,Inspect turbine performance and Check combustion stability and Inspect thermal conditions
+13,5,1,1,0.020825,3,116.8184,124.3823,Inspect turbine performance and Inspect pressure system and Inspect airflow system
+14,5,2,1,0.028236,3,116.8184,124.2621,Reduce engine load and Check cooling system and Check combustion stability
+15,5,3,1,0.034741,3,116.8184,125.2026,Inspect compressor efficiency and Reduce engine load and Adjust fuel mixture
+16,6,1,1,0.021423,2,120.2758,123.7149,Check cooling system and Inspect overall engine health
+17,6,2,1,0.017908,3,120.2758,122.9053,Inspect turbine performance and Check cooling system and Inspect overall engine health
+18,6,3,1,0.02223,2,120.2758,123.2536,Check cooling system and Inspect pressure system
+19,7,1,1,0.035618,3,120.8107,127.1319,Inspect compressor efficiency and Adjust fuel mixture and Inspect airflow system
+20,7,2,1,0.023085,2,120.8107,126.2035,Adjust operational setting and Inspect airflow system
+21,7,3,1,0.027935,3,120.8107,125.7811,Optimize operating conditions and Inspect compressor efficiency and Inspect airflow system
+22,8,1,1,0.022534,3,112.7659,119.9912,Check cooling system and Check fuel delivery system and Inspect exhaust system
+23,8,2,1,0.016948,2,112.7659,119.7613,Adjust fuel mixture and Inspect thermal conditions
+24,8,3,1,0.02163,2,112.7659,119.7217,Inspect airflow system and Inspect thermal conditions
+25,9,1,1,0.029574,3,118.1034,122.6955,Reduce engine load and Inspect thermal conditions and Check lubrication system
+26,9,2,1,0.025298,3,118.1034,122.4155,Optimize operating conditions and Inspect pressure system and Inspect thermal conditions
+27,9,3,1,0.027669,3,118.1034,121.726,Reduce engine load and Inspect turbine performance and Inspect airflow system
+28,10,1,1,0.02176,2,121.8267,125.9025,Check cooling system and Check fuel delivery system
+29,10,2,1,0.024532,2,121.8267,125.1515,Inspect turbine performance and Inspect thermal conditions
+30,10,3,1,0.018835,2,121.8267,126.1366,Check fuel delivery system and Inspect thermal conditions
+31,11,1,1,0.018836,3,120.1093,124.0662,Check fuel delivery system and Inspect airflow system and Inspect thermal conditions
+32,11,2,1,0.02874,3,120.1093,124.1039,Check cooling system and Inspect pressure system and Inspect exhaust system
+33,11,3,1,0.020662,3,120.1093,123.335,Check cooling system and Check vibration levels and Inspect overall engine health
+34,12,1,1,0.023562,3,119.8199,122.5195,Inspect pressure system and Inspect airflow system and Inspect exhaust system
+35,12,2,1,0.022575,3,119.8199,122.7985,Optimize operating conditions and Check fuel delivery system and Inspect overall engine health
+36,12,3,1,0.025884,3,119.8199,124.6041,Inspect compressor efficiency and Check cooling system and Inspect thermal conditions
+37,13,1,1,0.0175,2,123.9723,127.3057,Inspect airflow system and Inspect thermal conditions
+38,13,2,1,0.031779,3,123.9723,127.6228,Inspect turbine performance and Check cooling system and Check combustion stability
+39,13,3,1,0.022859,2,123.9723,127.5738,Inspect thermal conditions and Inspect overall engine health
+40,14,1,1,0.022766,2,120.8639,126.3956,Inspect turbine performance and Adjust fuel mixture
+41,14,2,1,0.020024,2,120.8639,125.4681,Reduce engine load and Check vibration levels
+42,14,3,1,0.020457,3,120.8639,126.1728,Optimize operating conditions and Adjust fuel mixture and Inspect airflow system
+43,15,1,1,0.027496,3,120.2418,124.8725,Check cooling system and Check fuel delivery system and Check vibration levels
+44,15,2,1,0.023185,2,120.2418,123.5693,Check cooling system and Adjust fuel mixture
+45,15,3,1,0.027858,3,120.2418,123.9944,Inspect pressure system and Check fuel delivery system and Adjust fuel mixture
+46,16,1,1,0.016567,2,120.923,124.017,Optimize operating conditions and Inspect thermal conditions
+47,16,2,1,0.016549,2,120.923,124.1171,Inspect thermal conditions and Check vibration levels
+48,16,3,1,0.029879,3,120.923,124.6404,Check cooling system and Inspect pressure system and Inspect thermal conditions
+49,17,1,1,0.016774,3,116.2677,123.0772,Inspect airflow system and Inspect exhaust system and Inspect overall engine health
+50,17,2,1,0.027982,2,116.2677,123.1246,Adjust fuel mixture and Inspect airflow system
+51,17,3,1,0.019739,3,116.2677,122.5333,Reduce engine load and Check cooling system and Inspect thermal conditions
+52,18,1,1,0.030087,3,120.9032,125.1739,Check fuel delivery system and Inspect thermal conditions and Inspect overall engine health
+53,18,2,1,0.031329,3,120.9032,123.7737,Inspect thermal conditions and Check vibration levels and Inspect overall engine health
+54,18,3,1,0.029672,3,120.9032,125.4126,Adjust fuel mixture and Check combustion stability and Inspect exhaust system
+55,19,1,1,0.032735,3,120.8033,124.7195,Inspect airflow system and Inspect thermal conditions and Check vibration levels
+56,19,2,1,0.017324,3,120.8033,123.379,Reduce engine load and Inspect thermal conditions and Inspect exhaust system
+57,19,3,1,0.025063,3,120.8033,124.0119,Optimize operating conditions and Check combustion stability and Inspect thermal conditions
+58,20,1,1,0.014669,2,119.7445,123.562,Inspect airflow system and Inspect exhaust system
+59,20,2,1,0.025354,3,119.7445,126.35,Inspect compressor efficiency and Adjust fuel mixture and Inspect airflow system
+60,20,3,1,0.014107,2,119.7445,123.7901,Check fuel delivery system and Inspect airflow system
+61,21,1,1,0.010212,3,123.4897,125.8452,Adjust fuel mixture and Inspect airflow system and Inspect thermal conditions
+62,21,2,1,0.007221,2,123.4897,125.1294,Adjust fuel mixture and Inspect thermal conditions
+63,21,3,1,0.023919,3,123.4897,127.3014,Adjust fuel mixture and Inspect thermal conditions and Check vibration levels
+64,22,1,1,0.018393,2,121.0578,123.7277,Adjust operational setting and Inspect thermal conditions
+65,22,2,1,0.017334,3,121.0578,123.7329,Reduce engine load and Check cooling system and Inspect thermal conditions
+66,22,3,1,0.024442,3,121.0578,123.9768,Check fuel delivery system and Adjust fuel mixture and Inspect exhaust system
+67,23,1,1,0.023399,3,122.7713,125.5646,Check fuel delivery system and Inspect airflow system and Check vibration levels
+68,23,2,1,0.021663,2,122.7713,124.3063,Inspect airflow system and Inspect exhaust system
+69,23,3,1,0.02583,3,122.7713,126.2314,Reduce engine load and Inspect airflow system and Inspect thermal conditions
+70,24,1,1,0.024747,2,119.257,123.6358,Check fuel delivery system and Inspect airflow system
+71,24,2,1,0.034625,3,119.257,124.8231,Optimize operating conditions and Check fuel delivery system and Inspect thermal conditions
+72,24,3,1,0.012009,1,119.257,122.1807,Check fuel delivery system
+73,25,1,1,0.023566,3,116.7198,122.8277,Adjust fuel mixture and Inspect thermal conditions and Inspect overall engine health
+74,25,2,1,0.028514,3,116.7198,122.8414,Optimize operating conditions and Check fuel delivery system and Inspect airflow system
+75,25,3,1,0.025448,3,116.7198,121.9548,Reduce engine load and Inspect exhaust system and Check vibration levels
+76,26,1,1,0.013982,1,120.685,123.4932,Inspect thermal conditions
+77,26,2,1,0.022533,3,120.685,123.6905,Check fuel delivery system and Inspect airflow system and Inspect thermal conditions
+78,26,3,1,0.025366,3,120.685,124.0385,Inspect pressure system and Inspect thermal conditions and Inspect exhaust system
+79,27,1,1,0.025909,3,119.3491,124.0565,Inspect turbine performance and Check cooling system and Inspect thermal conditions
+80,27,2,1,0.02448,3,119.3491,123.0814,Inspect turbine performance and Inspect thermal conditions and Inspect exhaust system
+81,27,3,1,0.015788,2,119.3491,122.9305,Inspect thermal conditions and Check lubrication system
+82,28,1,1,0.024061,3,121.6867,126.2292,Check fuel delivery system and Adjust fuel mixture and Inspect airflow system
+83,28,2,1,0.031131,3,121.6867,126.4706,Inspect pressure system and Check fuel delivery system and Inspect airflow system
+84,28,3,1,0.020082,3,121.6867,124.6617,Adjust fuel mixture and Inspect thermal conditions and Inspect overall engine health
+85,29,1,1,0.018356,3,122.4477,125.6451,Inspect compressor efficiency and Inspect turbine performance and Inspect thermal conditions
+86,29,2,1,0.023387,3,122.4477,126.147,Inspect compressor efficiency and Inspect thermal conditions and Inspect overall engine health
+87,29,3,1,0.030258,3,122.4477,126.3721,Optimize operating conditions and Inspect airflow system and Inspect thermal conditions
+88,30,1,1,0.011668,2,116.2852,121.2725,Adjust fuel mixture and Inspect airflow system
+89,30,2,1,0.014516,1,116.2852,122.1412,Inspect airflow system
+90,30,3,1,0.019857,2,116.2852,122.291,Optimize operating conditions and Adjust fuel mixture
+91,31,1,1,0.014134,2,117.2109,123.6379,Adjust fuel mixture and Inspect airflow system
+92,31,2,1,0.015063,2,117.2109,123.6333,Inspect airflow system and Inspect overall engine health
+93,31,3,1,0.013648,2,117.2109,123.9799,Check cooling system and Inspect airflow system
+94,32,1,1,0.031228,3,119.8489,123.9354,Reduce engine load and Check fuel delivery system and Check lubrication system
+95,32,2,1,0.024573,3,119.8489,123.7156,Inspect compressor efficiency and Check fuel delivery system and Inspect exhaust system
+96,32,3,1,0.030361,3,119.8489,124.8398,Check cooling system and Inspect pressure system and Check fuel delivery system
+97,33,1,1,0.027371,3,118.2807,121.9374,Reduce engine load and Adjust fuel mixture and Inspect airflow system
+98,33,2,1,0.022296,3,118.2807,121.8139,Check cooling system and Inspect airflow system and Inspect exhaust system
+99,33,3,1,0.029156,3,118.2807,123.2622,Inspect compressor efficiency and Reduce engine load and Inspect airflow system
+100,34,1,1,0.02787,3,118.272,123.8057,Inspect pressure system and Inspect airflow system and Check combustion stability
+101,34,2,1,0.023883,3,118.272,122.4828,Optimize operating conditions and Adjust fuel mixture and Inspect thermal conditions
+102,34,3,1,0.021057,3,118.272,122.7248,Check fuel delivery system and Adjust fuel mixture and Inspect thermal conditions
+103,35,1,1,0.025265,3,117.6879,121.766,Adjust operational setting and Adjust fuel mixture and Check lubrication system
+104,35,2,1,0.024231,3,117.6879,123.3174,Optimize operating conditions and Inspect turbine performance and Inspect airflow system
+105,35,3,1,0.021404,2,117.6879,123.0694,Inspect airflow system and Inspect overall engine health
+106,36,1,1,0.017665,2,115.5963,122.2702,Check fuel delivery system and Inspect thermal conditions
+107,36,2,1,0.028511,3,115.5963,121.2507,Inspect airflow system and Inspect thermal conditions and Check lubrication system
+108,36,3,1,0.015735,2,115.5963,121.8447,Check fuel delivery system and Inspect thermal conditions
+109,37,1,1,0.022617,2,114.4458,122.2917,Check cooling system and Inspect airflow system
+110,37,2,1,0.028615,2,114.4458,121.9849,Optimize operating conditions and Reduce engine load
+111,37,3,1,0.028333,3,114.4458,122.2256,Reduce engine load and Inspect turbine performance and Inspect airflow system
+112,38,1,1,0.015002,1,114.2941,121.1283,Inspect thermal conditions
+113,38,2,1,0.029214,2,114.2941,121.7178,Adjust operational setting and Inspect thermal conditions
+114,38,3,1,0.023546,3,114.2941,121.0774,Reduce engine load and Check combustion stability and Check vibration levels
+115,39,1,1,0.024331,3,116.9628,123.6095,Inspect pressure system and Inspect airflow system and Inspect exhaust system
+116,39,2,1,0.02235,2,116.9628,124.9067,Adjust fuel mixture and Inspect thermal conditions
+117,39,3,1,0.013132,1,116.9628,123.0041,Inspect airflow system
+118,40,1,1,0.019587,3,120.8683,124.2106,Adjust operational setting and Check cooling system and Inspect thermal conditions
+119,40,2,1,0.021937,3,120.8683,123.6184,Check cooling system and Inspect thermal conditions and Check vibration levels
+120,40,3,1,0.025702,3,120.8683,125.0164,Inspect turbine performance and Inspect thermal conditions and Check lubrication system
+121,41,1,1,0.024496,3,117.6279,121.6825,Optimize operating conditions and Inspect turbine performance and Inspect thermal conditions
+122,41,2,1,0.016889,2,117.6279,122.928,Optimize operating conditions and Inspect airflow system
+123,41,3,1,0.029179,3,117.6279,124.0003,Adjust fuel mixture and Inspect airflow system and Check lubrication system
+124,42,1,1,0.022466,3,121.809,126.6873,Check combustion stability and Inspect thermal conditions and Check lubrication system
+125,42,2,1,0.022923,3,121.809,126.1043,Optimize operating conditions and Check fuel delivery system and Check combustion stability
+126,42,3,1,0.012018,2,121.809,125.4242,Inspect airflow system and Check combustion stability
+127,43,1,1,0.021554,2,120.7537,125.5795,Inspect airflow system and Check lubrication system
+128,43,2,1,0.024118,2,120.7537,124.2419,Adjust fuel mixture and Check lubrication system
+129,43,3,1,0.020338,2,120.7537,124.2843,Optimize operating conditions and Inspect airflow system
+130,44,1,1,0.02055,2,121.2944,124.5949,Check cooling system and Inspect airflow system
+131,44,2,1,0.015201,2,121.2944,124.3651,Check cooling system and Inspect thermal conditions
+132,44,3,1,0.022717,3,121.2944,125.0711,Check cooling system and Adjust fuel mixture and Inspect thermal conditions
+133,45,1,1,0.025368,2,119.8137,123.8123,Adjust fuel mixture and Inspect thermal conditions
+134,45,2,1,0.023553,2,119.8137,124.1434,Inspect thermal conditions and Check vibration levels
+135,45,3,1,0.027623,3,119.8137,125.3843,Check fuel delivery system and Inspect thermal conditions and Inspect overall engine health
+136,46,1,1,0.022728,3,120.7441,127.5948,Adjust operational setting and Inspect airflow system and Check lubrication system
+137,46,2,1,0.018726,3,120.7441,126.7591,Inspect compressor efficiency and Adjust fuel mixture and Inspect airflow system
+138,46,3,1,0.031373,3,120.7441,126.0156,Inspect compressor efficiency and Adjust fuel mixture and Inspect airflow system
+139,47,1,1,0.024999,2,119.8542,123.3888,Adjust operational setting and Inspect thermal conditions
+140,47,2,1,0.030301,3,119.8542,125.2789,Inspect compressor efficiency and Check cooling system and Inspect thermal conditions
+141,47,3,1,0.014591,1,119.8542,123.1959,Inspect thermal conditions
+142,48,1,1,0.022331,2,117.9807,123.7782,Check fuel delivery system and Inspect airflow system
+143,48,2,1,0.024921,3,117.9807,122.1971,Inspect pressure system and Inspect airflow system and Inspect thermal conditions
+144,48,3,1,0.028176,3,117.9807,121.6635,Reduce engine load and Check combustion stability and Inspect exhaust system
+145,49,1,1,0.021753,2,119.6372,125.2158,Check cooling system and Inspect airflow system
+146,49,2,1,0.030332,3,119.6372,125.9215,Inspect airflow system and Check vibration levels and Inspect overall engine health
+147,49,3,1,0.016785,3,119.6372,125.0503,Check cooling system and Inspect airflow system and Inspect exhaust system
+148,50,1,1,0.0248,3,120.1154,125.9467,Inspect turbine performance and Inspect pressure system and Inspect airflow system
+149,50,2,1,0.016625,1,120.1154,126.2129,Inspect airflow system
+150,50,3,1,0.015112,3,120.1154,125.9315,Reduce engine load and Inspect airflow system and Check vibration levels

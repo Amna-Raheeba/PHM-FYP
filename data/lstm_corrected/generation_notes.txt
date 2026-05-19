@@ -1,0 +1,3 @@
+Generated safely in data/lstm_corrected. Original data/lstm_*.csv files were not overwritten.
+lstm_failure_prob.csv is derived from LSTM RUL predictions using a logistic transform centered at 30 cycles; no separate sigmoid LSTM classifier model was found.
+Regression metrics are computed on the last cycle of each test engine. Classifier metrics are computed on cycle-level labels from test_with_rul_failure.csv.

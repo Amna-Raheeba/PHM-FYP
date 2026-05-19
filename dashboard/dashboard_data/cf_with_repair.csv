@@ -1,0 +1,151 @@
+sample_id,engine_id,cf_id,validity,proximity,sparsity,repair_actions,changed_features
+2421,20.0,0,1,0.6517173415304907,2,Inspect fan inlet temperature probe for fouling or drift and Check HPC inlet pressure (P30); inspect air intake and filters,"S_1, S_11"
+2421,20.0,1,1,0.399896617100359,2,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_7, S_15"
+2421,20.0,2,1,0.6567349038613381,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_8, S_10"
+2422,20.0,3,1,0.7311414361463184,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting,"S_7, S_17"
+2422,20.0,4,1,0.2398467124211484,2,Inspect LPT outlet temperature sensor and turbine blade condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_4"
+2422,20.0,5,1,0.2890260261464658,1,Inspect LPT outlet temperature sensor and turbine blade condition,S_4
+2423,20.0,6,1,0.2414007849999999,1,Inspect fan inlet temperature probe for fouling or drift,S_1
+2423,20.0,7,1,0.4752229412320278,1,Check LPC outlet pressure (P24); adjust variable bleed valves,S_14
+2423,20.0,8,1,0.2556863841532256,1,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting,S_7
+2424,20.0,9,1,0.2760775553168383,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_16"
+2424,20.0,10,1,0.4182605694637232,1,Check HPC outlet temperature; verify cooling airflow and stator vane position,S_3
+2424,20.0,11,1,0.6474665478766889,1,Check HPC inlet pressure (P30); inspect air intake and filters,S_11
+2425,20.0,12,1,0.6728462568109564,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_8, S_10"
+2425,20.0,13,1,0.3043322574395013,1,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting,S_7
+2425,20.0,14,1,0.3638921225088836,2,Inspect LPT outlet temperature sensor and turbine blade condition and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_4, S_13"
+2426,20.0,15,1,0.4516167613432371,2,Check HPC inlet pressure (P30); inspect air intake and filters and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_11"
+2426,20.0,16,1,0.3493345009556682,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Inspect Cycle,S_17
+2426,20.0,17,1,0.4633202659035111,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting,"S_7, S_16"
+2429,20.0,18,1,0.8418550853469189,2,Inspect LPT outlet temperature sensor and turbine blade condition and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_4, S_8"
+2429,20.0,19,1,0.6245371937257709,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_10, S_15"
+2429,20.0,20,1,0.7924221132378426,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_10, S_15"
+2430,20.0,21,1,0.1927985008219206,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+2430,20.0,22,1,0.7359562284931526,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+2430,20.0,23,1,0.4285521068493175,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+2431,20.0,24,1,0.6620940439592933,2,Check LPC outlet temperature; clean compressor blades if needed and Check HPC inlet pressure (P30); inspect air intake and filters,"S_2, S_11"
+2431,20.0,25,1,0.2500541030899302,2,Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_15"
+2431,20.0,26,1,0.699911043544961,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_14"
+2432,20.0,27,1,0.4651749567162784,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Inspect Cycle,S_10
+2432,20.0,28,1,0.4492322424925551,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_17"
+2432,20.0,29,1,0.5585436358947794,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Check HPC inlet pressure (P30); inspect air intake and filters,"S_9, S_11"
+2433,20.0,30,1,1.1611533259928295,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_10"
+2433,20.0,31,1,0.9184299791915012,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_10"
+2433,20.0,32,1,0.7871964648696581,2,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting and Check HPC inlet pressure (P30); inspect air intake and filters,"S_7, S_11"
+2434,20.0,33,1,0.8349880477105821,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect Cycle,S_16
+2434,20.0,34,1,0.3042296768360575,2,Check LPC outlet temperature; clean compressor blades if needed and Inspect LPT outlet temperature sensor and turbine blade condition,"S_2, S_4"
+2434,20.0,35,1,1.0699647410388309,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,"S_16, S_17"
+2928,24.0,36,1,0.3060834411421978,2,Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_15"
+2928,24.0,37,1,0.6785947093440697,1,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,S_9
+2928,24.0,38,1,0.3069357807798112,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_16"
+2929,24.0,39,1,0.5422650607465567,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Inspect Cycle,S_13
+2929,24.0,40,1,0.650466769971417,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2929,24.0,41,1,0.7872218477487855,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_9, S_15"
+2930,24.0,42,1,0.7969723171020243,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_8, S_13"
+2930,24.0,43,1,0.4066604598791167,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_9, S_15"
+2930,24.0,44,1,0.6296762595642693,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_14"
+2931,24.0,45,1,0.4042976567976413,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2931,24.0,46,1,0.5854334339257005,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2931,24.0,47,1,0.3882096944079288,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2932,24.0,48,1,0.706887980071404,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_17"
+2932,24.0,49,1,0.6960849371884278,2,Check fan inlet pressure (P2); clean pressure probes and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_12, S_13"
+2932,24.0,50,1,0.5133353205786729,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2933,24.0,51,1,0.7234902978373884,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_13"
+2933,24.0,52,1,0.5661415710828631,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_17"
+2933,24.0,53,1,0.6915097283937757,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_13"
+2934,24.0,54,1,0.8618563133900401,1,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,S_9
+2934,24.0,55,1,0.7079211097244085,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Check LPC outlet temperature; clean compressor blades if needed,"S_2, S_9"
+2934,24.0,56,1,0.5191832746411893,1,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,S_17
+2935,24.0,57,1,0.5500314264377838,2,Check LPC outlet temperature; clean compressor blades if needed and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_2, S_13"
+2935,24.0,58,1,0.3561286086881216,1,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,S_9
+2935,24.0,59,1,0.8620991979674998,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+2936,24.0,60,1,0.5718585740643041,2,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting and Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,"S_7, S_9"
+2936,24.0,61,1,0.9617340262904016,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_9"
+2936,24.0,62,1,0.8940033512245271,1,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,S_9
+2937,24.0,63,1,1.0026714069416582,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_17"
+2937,24.0,64,1,0.6023942139557278,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_9, S_15"
+2937,24.0,65,1,0.7249819686252725,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,"S_9, S_17"
+3849,31.0,66,1,0.8980480558630927,2,Check HPC inlet pressure (P30); inspect air intake and filters and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_11"
+3849,31.0,67,1,0.324368668897746,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check LPT inlet temperature (T48); inspect turbine inlet guide vanes,"S_9, S_10"
+3849,31.0,68,1,0.3358311747945194,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3850,31.0,69,1,0.6527015160936611,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Check fan inlet pressure (P2); clean pressure probes,"S_12, S_16"
+3850,31.0,70,1,0.2212776526254718,1,Inspect bypass duct pressure (P15); verify fan blade tip clearance,S_13
+3850,31.0,71,1,0.5701389964478586,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Inspect fan inlet temperature probe for fouling or drift,"S_1, S_9"
+3851,31.0,72,1,0.4512753335710946,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,"S_10, S_14"
+3851,31.0,73,1,0.2016906847620978,1,Monitor fan speed sensor (Nf); check bearing vibration and lubrication,S_5
+3851,31.0,74,1,0.5585399018374787,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_10"
+3852,31.0,75,1,0.3695702083017054,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_8, S_10"
+3852,31.0,76,1,0.9837625047388298,2,Check HPC inlet pressure (P30); inspect air intake and filters and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_11"
+3852,31.0,77,1,0.8180201830003362,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,"S_10, S_16"
+3853,31.0,78,1,0.5506539994952765,1,Check HPC outlet temperature; verify cooling airflow and stator vane position,S_3
+3853,31.0,79,1,0.6444988158982465,2,Check fan inlet pressure (P2); clean pressure probes and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_12"
+3853,31.0,80,1,0.5589626911818207,1,Inspect HPT cooling air pressure (P56); check secondary air system seals,S_16
+3854,31.0,81,1,1.0006182696970276,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC inlet pressure (P30); inspect air intake and filters,"S_10, S_11"
+3854,31.0,82,1,0.5452686221665612,2,Check LPT inlet temperature (T48); inspect turbine inlet guide vanes and Check HPC inlet pressure (P30); inspect air intake and filters,"S_9, S_11"
+3854,31.0,83,1,0.7749382661062401,2,Check fuel flow sensor (Wf); calibrate fuel metering unit and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_8"
+3855,31.0,84,1,0.8960114902582624,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC inlet pressure (P30); inspect air intake and filters,"S_10, S_11"
+3855,31.0,85,1,0.4591761347837918,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC inlet pressure (P30); inspect air intake and filters,"S_10, S_11"
+3855,31.0,86,1,0.7965940187193844,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_10"
+3856,31.0,87,1,0.5468498767123265,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3856,31.0,88,1,0.6586512369251836,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_16"
+3856,31.0,89,1,0.6518313391780799,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3857,31.0,90,1,0.637921707723101,1,Monitor fan speed sensor (Nf); check bearing vibration and lubrication,S_5
+3857,31.0,91,1,0.5632443361499545,2,Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_15"
+3857,31.0,92,1,0.7537032137047414,2,Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_15"
+3858,31.0,93,1,0.5069227107637024,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_10, S_15"
+3858,31.0,94,1,0.6176906624657532,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3858,31.0,95,1,0.5148023062803502,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC inlet pressure (P30); inspect air intake and filters,"S_10, S_11"
+3859,31.0,96,1,0.4664714008652017,2,Verify core speed sensor (Nc); inspect high-pressure shaft alignment and Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,"S_6, S_10"
+3859,31.0,97,1,0.6533757678479731,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_17"
+3859,31.0,98,1,0.7800571668890655,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,"S_14, S_17"
+3860,31.0,99,1,0.3741281002739764,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3860,31.0,100,1,0.6304081605944486,1,Check LPC outlet pressure (P24); adjust variable bleed valves,S_14
+3860,31.0,101,1,0.6592171271232912,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3861,31.0,102,1,0.1654751293150688,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3861,31.0,103,1,0.3449884537929754,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_13, S_16"
+3861,31.0,104,1,0.3318111468493151,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3862,31.0,105,1,0.7583674631080315,1,Monitor fan speed sensor (Nf); check bearing vibration and lubrication,S_5
+3862,31.0,106,1,0.2354820984628436,1,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,S_17
+3862,31.0,107,1,0.5123545689852856,2,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_17"
+3863,31.0,108,1,0.7975516754295326,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_16"
+3863,31.0,109,1,0.673654309419474,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_16"
+3863,31.0,110,1,0.7795317019178077,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3864,31.0,111,1,0.639539168319171,2,Check fan inlet pressure (P2); clean pressure probes and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_12"
+3864,31.0,112,1,0.6011801800537856,1,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,S_17
+3864,31.0,113,1,0.3132126374763388,1,Check HPC outlet temperature; verify cooling airflow and stator vane position,S_3
+3865,31.0,114,1,0.3877512641095879,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3865,31.0,115,1,0.7642339169124834,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_10"
+3865,31.0,116,1,0.687596035464844,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_10"
+3866,31.0,117,1,0.4024105194541961,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,"S_14, S_17"
+3866,31.0,118,1,0.8276810691850272,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_14"
+3866,31.0,119,1,0.8677886232335126,2,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_7"
+3867,31.0,120,1,0.8762109739712161,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_16"
+3867,31.0,121,1,0.7090964549562156,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_10"
+3867,31.0,122,1,0.752334917296389,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_10, S_15"
+3868,31.0,123,1,0.6724120434719608,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_10"
+3868,31.0,124,1,0.2159599391780802,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+3868,31.0,125,1,0.5564117780821577,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_10"
+3869,31.0,126,1,0.5512476450752695,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Inspect bypass duct pressure (P15); verify fan blade tip clearance,"S_10, S_13"
+3869,31.0,127,1,0.5950471481905966,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check fuel flow sensor (Wf); calibrate fuel metering unit,"S_8, S_10"
+3869,31.0,128,1,0.4494362219178098,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+4248,34.0,129,1,0.8467638349899915,2,Inspect HPT cooling air pressure (P56); check secondary air system seals and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_16"
+4248,34.0,130,1,0.6482794950285017,2,Check fan inlet pressure (P2); clean pressure probes and Verify engine pressure ratio (EPR) sensor; calibrate PT2/PS2 probes,"S_12, S_15"
+4248,34.0,131,1,0.1788079470198675,1,Inspect Cycle,
+4249,34.0,132,1,0.2996624375748187,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Monitor fan speed sensor (Nf); check bearing vibration and lubrication,"S_5, S_13"
+4249,34.0,133,1,0.4025480004002481,1,Monitor fan speed sensor (Nf); check bearing vibration and lubrication,S_5
+4249,34.0,134,1,0.5626176769992906,1,Check LPT inlet pressure (P50); inspect turbine shroud clearance and seals,S_17
+4251,34.0,135,1,0.79479023068493,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+4251,34.0,136,1,0.2532409994520542,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+4251,34.0,137,1,0.6154639285075486,2,Inspect HPC outlet pressure (Ps30); clean bleed air valves and ducting and Check fan inlet pressure (P2); clean pressure probes,"S_7, S_12"
+4252,34.0,138,1,0.2847897215165842,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Inspect LPT outlet temperature sensor and turbine blade condition,"S_4, S_14"
+4252,34.0,139,1,0.3067901895637636,1,Check LPC outlet pressure (P24); adjust variable bleed valves,S_14
+4252,34.0,140,1,0.7022796457862002,1,Check LPC outlet pressure (P24); adjust variable bleed valves,S_14
+4253,34.0,141,1,0.6432220776712285,1,Check HPC inlet pressure (P30); inspect air intake and filters,S_11
+4253,34.0,142,1,0.6018808734018228,1,Check HPC inlet pressure (P30); inspect air intake and filters,S_11
+4253,34.0,143,1,0.5565292068698958,2,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_10"
+4254,34.0,144,1,0.6897820011240983,2,Check LPC outlet pressure (P24); adjust variable bleed valves and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_14"
+4254,34.0,145,1,0.7551111819970443,2,Monitor fan speed sensor (Nf); check bearing vibration and lubrication and Inspect Cycle,S_5
+4254,34.0,146,1,0.3314907797260263,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+4255,34.0,147,1,0.6229184350917182,2,Check HPC inlet pressure (P30); inspect air intake and filters and Check HPC outlet temperature; verify cooling airflow and stator vane position,"S_3, S_11"
+4255,34.0,148,1,0.5398247627397297,1,Inspect EGT (T48) thermocouples; verify combustion chamber liner condition,S_10
+4255,34.0,149,1,0.4666174266922053,2,Inspect bypass duct pressure (P15); verify fan blade tip clearance and Check HPC inlet pressure (P30); inspect air intake and filters,"S_11, S_13"

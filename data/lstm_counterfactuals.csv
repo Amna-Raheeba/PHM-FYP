@@ -1,0 +1,151 @@
+sample_id,engine_id,cycle,cf_id,validity,proximity,sparsity,pred_rul_before,pred_rul_after,changed_features,repair_actions
+4268,34,203,0,1,0.048182,3,6.5294,31.2806,"s_4, s_2, s_7",Inspect turbine performance and Inspect compressor efficiency and Check cooling system
+4268,34,203,1,1,0.048323,3,6.5294,31.8044,"s_12, s_4, s_2",Inspect airflow system and Inspect turbine performance and Inspect compressor efficiency
+4268,34,203,2,1,0.053361,4,6.5294,32.2472,"s_2, s_21, s_7, s_3",Inspect compressor efficiency and Inspect overall engine health and Check cooling system and Reduce engine load
+4267,34,202,0,1,0.037033,3,7.2591,31.8991,"s_2, s_13, s_21",Inspect compressor efficiency and Check combustion stability and Inspect overall engine health
+4267,34,202,1,1,0.038825,3,7.2591,34.6058,"s_2, s_8, s_13",Inspect compressor efficiency and Inspect pressure system and Check combustion stability
+4267,34,202,2,1,0.039242,3,7.2591,32.8169,"s_20, s_2, s_13",Check vibration levels and Inspect compressor efficiency and Check combustion stability
+10601,81,213,0,1,0.035252,2,7.4023,33.0947,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+10601,81,213,1,1,0.038555,3,7.4023,30.4834,"s_4, s_2, s_21",Inspect turbine performance and Inspect compressor efficiency and Inspect overall engine health
+10601,81,213,2,1,0.040275,3,7.4023,34.1718,"s_4, s_7, s_2",Inspect turbine performance and Check cooling system and Inspect compressor efficiency
+8972,68,186,0,1,0.031227,2,7.8525,31.4624,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+8972,68,186,1,1,0.034345,3,7.8525,30.1246,"s_21, s_4, s_2",Inspect overall engine health and Inspect turbine performance and Inspect compressor efficiency
+8972,68,186,2,1,0.034685,3,7.8525,30.1011,"s_7, s_4, s_2",Check cooling system and Inspect turbine performance and Inspect compressor efficiency
+4266,34,201,0,1,0.036353,3,7.9919,34.6115,"s_13, s_21, s_2",Check combustion stability and Inspect overall engine health and Inspect compressor efficiency
+4266,34,201,1,1,0.03742,3,7.9919,31.7254,"s_13, s_17, s_2",Check combustion stability and Inspect exhaust system and Inspect compressor efficiency
+4266,34,201,2,1,0.037755,3,7.9919,35.208,"s_20, s_13, s_2",Check vibration levels and Check combustion stability and Inspect compressor efficiency
+10600,81,212,0,1,0.034281,2,8.1553,35.4526,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+10600,81,212,1,1,0.03496,2,8.1553,31.3622,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+10600,81,212,2,1,0.036196,3,8.1553,31.1048,"s_4, s_2, s_3",Inspect turbine performance and Inspect compressor efficiency and Reduce engine load
+9919,76,204,0,1,0.042308,3,8.2288,30.0329,"s_2, s_4, s_7",Inspect compressor efficiency and Inspect turbine performance and Check cooling system
+9919,76,204,1,1,0.044757,3,8.2288,31.9067,"s_2, s_4, s_21",Inspect compressor efficiency and Inspect turbine performance and Inspect overall engine health
+9919,76,204,2,1,0.052696,4,8.2288,31.3496,"s_2, s_4, s_21, setting_1",Inspect compressor efficiency and Inspect turbine performance and Inspect overall engine health and Adjust operational setting
+9920,76,205,0,1,0.056584,4,8.3963,31.0287,"s_21, s_7, s_4, s_9",Inspect overall engine health and Check cooling system and Inspect turbine performance and Check fuel delivery system
+9920,76,205,1,1,0.058133,4,8.3963,30.3117,"s_21, s_20, s_4, s_9",Inspect overall engine health and Check vibration levels and Inspect turbine performance and Check fuel delivery system
+9920,76,205,2,1,0.06933,5,8.3963,30.3106,"s_20, s_3, s_7, s_4, s_9",Check vibration levels and Reduce engine load and Check cooling system and Inspect turbine performance and Check fuel delivery system
+8973,68,187,0,1,0.024223,2,9.0493,34.9061,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+8973,68,187,1,1,0.031863,2,9.0493,33.6967,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+8973,68,187,2,1,0.027253,3,9.0493,30.5894,"s_3, s_2, s_13",Reduce engine load and Inspect compressor efficiency and Check combustion stability
+3870,31,196,0,1,0.024174,2,9.2679,35.8665,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+3870,31,196,1,1,0.027061,2,9.2679,31.6138,"s_4, s_13",Inspect turbine performance and Check combustion stability
+3870,31,196,2,1,0.031988,2,9.2679,32.0618,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3867,31,193,0,1,0.02941,2,9.4341,30.5981,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+3867,31,193,1,1,0.029767,2,9.4341,32.1999,"s_2, s_7",Inspect compressor efficiency and Check cooling system
+3867,31,193,2,1,0.030978,2,9.4341,30.0275,"s_12, s_2",Inspect airflow system and Inspect compressor efficiency
+3869,31,195,0,1,0.03117,2,9.4766,31.6413,"s_2, s_7",Inspect compressor efficiency and Check cooling system
+3869,31,195,1,1,0.033296,2,9.4766,36.753,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+3869,31,195,2,1,0.033839,3,9.4766,31.868,"s_4, s_3, s_2",Inspect turbine performance and Reduce engine load and Inspect compressor efficiency
+3868,31,194,0,1,0.030413,2,9.5503,30.1888,"s_21, s_2",Inspect overall engine health and Inspect compressor efficiency
+3868,31,194,1,1,0.0305,2,9.5503,31.71,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3868,31,194,2,1,0.032376,2,9.5503,36.2317,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+8970,68,184,0,1,0.027972,2,9.7623,31.2727,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+8970,68,184,1,1,0.029551,2,9.7623,35.2501,"s_2, s_4",Inspect compressor efficiency and Inspect turbine performance
+8970,68,184,2,1,0.030608,3,9.7623,31.2977,"s_2, s_4, s_3",Inspect compressor efficiency and Inspect turbine performance and Reduce engine load
+8971,68,185,0,1,0.022972,2,9.8164,37.4994,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+8971,68,185,1,1,0.025077,2,9.8164,30.2808,"s_4, s_13",Inspect turbine performance and Check combustion stability
+8971,68,185,2,1,0.030218,2,9.8164,36.6646,"s_2, s_4",Inspect compressor efficiency and Inspect turbine performance
+10599,81,211,0,1,0.024988,2,9.8189,30.9678,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+10599,81,211,1,1,0.031635,2,9.8189,30.2913,"s_2, s_15",Inspect compressor efficiency and Check lubrication system
+10599,81,211,2,1,0.03206,2,9.8189,31.8699,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+4265,34,200,0,1,0.036547,3,10.2987,30.5466,"s_7, s_13, s_3",Check cooling system and Check combustion stability and Reduce engine load
+4265,34,200,1,1,0.039243,3,10.2987,31.6108,"s_4, s_20, s_13",Inspect turbine performance and Check vibration levels and Check combustion stability
+4265,34,200,2,1,0.039452,3,10.2987,33.8833,"s_4, s_8, s_13",Inspect turbine performance and Inspect pressure system and Check combustion stability
+9918,76,203,0,1,0.056885,4,10.3717,31.0162,"s_15, s_4, s_21, s_7",Check lubrication system and Inspect turbine performance and Inspect overall engine health and Check cooling system
+9918,76,203,1,1,0.057027,4,10.3717,30.3804,"s_15, s_4, s_7, s_12",Check lubrication system and Inspect turbine performance and Check cooling system and Inspect airflow system
+9918,76,203,2,1,0.057437,4,10.3717,30.2232,"s_11, s_15, s_7, s_12",Adjust fuel mixture and Check lubrication system and Check cooling system and Inspect airflow system
+10763,82,162,0,1,0.022404,2,10.6305,31.7622,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+10763,82,162,1,1,0.026923,3,10.6305,31.5752,"s_4, s_2, s_13",Inspect turbine performance and Inspect compressor efficiency and Check combustion stability
+10763,82,162,2,1,0.027675,3,10.6305,33.8988,"s_7, s_2, s_13",Check cooling system and Inspect compressor efficiency and Check combustion stability
+9917,76,202,0,1,0.037655,3,11.1791,36.8993,"s_2, s_4, s_9",Inspect compressor efficiency and Inspect turbine performance and Check fuel delivery system
+9917,76,202,1,1,0.037683,3,11.1791,30.2538,"s_2, s_21, s_9",Inspect compressor efficiency and Inspect overall engine health and Check fuel delivery system
+9917,76,202,2,1,0.039482,3,11.1791,31.3324,"s_2, s_4, s_7",Inspect compressor efficiency and Inspect turbine performance and Check cooling system
+5287,42,156,0,1,0.029071,3,11.2534,31.29,"s_7, s_13, s_2",Check cooling system and Check combustion stability and Inspect compressor efficiency
+5287,42,156,1,1,0.033949,3,11.2534,30.5718,"s_13, s_2, s_3",Check combustion stability and Inspect compressor efficiency and Reduce engine load
+5287,42,156,2,1,0.034513,3,11.2534,30.6081,"s_7, s_2, s_3",Check cooling system and Inspect compressor efficiency and Reduce engine load
+3866,31,192,0,1,0.022953,2,11.424,31.6208,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+3866,31,192,1,1,0.023004,2,11.424,30.6531,"s_2, s_8",Inspect compressor efficiency and Inspect pressure system
+3866,31,192,2,1,0.024686,2,11.424,30.2981,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+8969,68,183,0,1,0.015987,2,11.9656,32.044,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+8969,68,183,1,1,0.021221,2,11.9656,30.9589,"s_2, s_4",Inspect compressor efficiency and Inspect turbine performance
+8969,68,183,2,1,0.023303,2,11.9656,31.1904,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+9916,76,201,0,1,0.036243,3,12.2617,32.183,"s_4, s_3, s_14",Inspect turbine performance and Reduce engine load and Inspect thermal conditions
+9916,76,201,1,1,0.038053,3,12.2617,36.4084,"s_4, s_21, s_14",Inspect turbine performance and Inspect overall engine health and Inspect thermal conditions
+9916,76,201,2,1,0.038267,3,12.2617,30.4143,"s_12, s_4, s_14",Inspect airflow system and Inspect turbine performance and Inspect thermal conditions
+4264,34,199,0,1,0.031264,3,12.3571,31.6519,"s_4, s_7, s_13",Inspect turbine performance and Check cooling system and Check combustion stability
+4264,34,199,1,1,0.033815,3,12.3571,31.2349,"s_17, s_21, s_13",Inspect exhaust system and Inspect overall engine health and Check combustion stability
+4264,34,199,2,1,0.033909,3,12.3571,36.1554,"s_21, s_13, s_8",Inspect overall engine health and Check combustion stability and Inspect pressure system
+10598,81,210,0,1,0.027229,2,12.4052,31.5514,"s_4, s_8",Inspect turbine performance and Inspect pressure system
+10598,81,210,1,1,0.032377,2,12.4052,31.8197,"s_4, s_21",Inspect turbine performance and Inspect overall engine health
+10598,81,210,2,1,0.034229,2,12.4052,32.6365,"s_7, s_4",Check cooling system and Inspect turbine performance
+4466,35,198,0,1,0.02228,2,12.5153,30.4834,"s_8, s_2",Inspect pressure system and Inspect compressor efficiency
+4466,35,198,1,1,0.025395,2,12.5153,30.2937,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+4466,35,198,2,1,0.026127,2,12.5153,30.3562,"s_21, s_2",Inspect overall engine health and Inspect compressor efficiency
+8968,68,182,0,1,0.020769,2,12.6101,32.2783,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+8968,68,182,1,1,0.022618,2,12.6101,31.8734,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+8968,68,182,2,1,0.024563,2,12.6101,30.9845,"s_15, s_2",Check lubrication system and Inspect compressor efficiency
+5286,42,155,0,1,0.024168,2,12.6122,31.1367,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+5286,42,155,1,1,0.025979,3,12.6122,30.9366,"s_2, s_4, s_13",Inspect compressor efficiency and Inspect turbine performance and Check combustion stability
+5286,42,155,2,1,0.026338,3,12.6122,30.0783,"s_2, s_20, s_13",Inspect compressor efficiency and Check vibration levels and Check combustion stability
+10597,81,209,0,1,0.016045,1,13.0494,31.5538,s_2,Inspect compressor efficiency
+10597,81,209,1,1,0.022848,2,13.0494,30.087,"s_2, s_15",Inspect compressor efficiency and Check lubrication system
+10597,81,209,2,1,0.023554,2,13.0494,31.7898,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+8966,68,180,0,1,0.019354,2,13.1945,31.8435,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+8966,68,180,1,1,0.02037,2,13.1945,31.3134,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+8966,68,180,2,1,0.023413,2,13.1945,30.1246,"s_20, s_2",Check vibration levels and Inspect compressor efficiency
+8967,68,181,0,1,0.018543,2,13.3963,30.2026,"s_21, s_2",Inspect overall engine health and Inspect compressor efficiency
+8967,68,181,1,1,0.019989,2,13.3963,32.9024,"s_2, s_4",Inspect compressor efficiency and Inspect turbine performance
+8967,68,181,2,1,0.021454,2,13.3963,32.584,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+9914,76,199,0,1,0.037228,3,13.4092,31.1957,"s_2, s_4, s_7",Inspect compressor efficiency and Inspect turbine performance and Check cooling system
+9914,76,199,1,1,0.037621,3,13.4092,34.4553,"s_2, s_4, s_20",Inspect compressor efficiency and Inspect turbine performance and Check vibration levels
+9914,76,199,2,1,0.03767,3,13.4092,31.6431,"s_2, s_4, s_15",Inspect compressor efficiency and Inspect turbine performance and Check lubrication system
+10762,82,161,0,1,0.021655,2,13.5805,34.3766,"s_13, s_2",Check combustion stability and Inspect compressor efficiency
+10762,82,161,1,1,0.023388,2,13.5805,30.2286,"s_4, s_13",Inspect turbine performance and Check combustion stability
+10762,82,161,2,1,0.024148,2,13.5805,30.2654,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+9915,76,200,0,1,0.026083,3,13.5959,32.8444,"s_4, s_2, s_14",Inspect turbine performance and Inspect compressor efficiency and Inspect thermal conditions
+9915,76,200,1,1,0.032977,3,13.5959,31.4981,"s_3, s_2, s_14",Reduce engine load and Inspect compressor efficiency and Inspect thermal conditions
+9915,76,200,2,1,0.033568,3,13.5959,31.906,"s_15, s_2, s_14",Check lubrication system and Inspect compressor efficiency and Inspect thermal conditions
+10761,82,160,0,1,0.020805,2,13.6185,35.9554,"s_2, s_13",Inspect compressor efficiency and Check combustion stability
+10761,82,160,1,1,0.02116,2,13.6185,31.1549,"s_8, s_13",Inspect pressure system and Check combustion stability
+10761,82,160,2,1,0.021867,2,13.6185,30.2636,"s_2, s_8",Inspect compressor efficiency and Inspect pressure system
+3865,31,191,0,1,0.020532,2,13.9165,31.1344,"s_21, s_2",Inspect overall engine health and Inspect compressor efficiency
+3865,31,191,1,1,0.020693,2,13.9165,31.5718,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3865,31,191,2,1,0.021898,2,13.9165,33.0505,"s_2, s_8",Inspect compressor efficiency and Inspect pressure system
+3864,31,190,0,1,0.020669,2,13.9299,31.4009,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3864,31,190,1,1,0.021504,2,13.9299,30.6194,"s_12, s_2",Inspect airflow system and Inspect compressor efficiency
+3864,31,190,2,1,0.022061,2,13.9299,35.2605,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+5285,42,154,0,1,0.025486,2,13.9373,30.2361,"s_13, s_7",Check combustion stability and Check cooling system
+5285,42,154,1,1,0.025515,2,13.9373,31.4703,"s_12, s_13",Inspect airflow system and Check combustion stability
+5285,42,154,2,1,0.026576,3,13.9373,30.019,"s_13, s_7, s_4",Check combustion stability and Check cooling system and Inspect turbine performance
+9913,76,198,0,1,0.035896,3,14.0677,33.4518,"s_20, s_4, s_2",Check vibration levels and Inspect turbine performance and Inspect compressor efficiency
+9913,76,198,1,1,0.036193,3,14.0677,32.2987,"s_4, s_21, s_2",Inspect turbine performance and Inspect overall engine health and Inspect compressor efficiency
+9913,76,198,2,1,0.036317,3,14.0677,30.397,"s_15, s_4, s_2",Check lubrication system and Inspect turbine performance and Inspect compressor efficiency
+4465,35,197,0,1,0.01715,1,14.084,32.091,s_2,Inspect compressor efficiency
+4465,35,197,1,1,0.01767,2,14.084,30.7481,"s_4, s_2",Inspect turbine performance and Inspect compressor efficiency
+4465,35,197,2,1,0.022214,2,14.084,33.1628,"s_2, s_8",Inspect compressor efficiency and Inspect pressure system
+10596,81,208,0,1,0.015675,1,14.3966,32.8168,s_2,Inspect compressor efficiency
+10596,81,208,1,1,0.022234,2,14.3966,30.0809,"s_20, s_2",Check vibration levels and Inspect compressor efficiency
+10596,81,208,2,1,0.022443,2,14.3966,31.2289,"s_15, s_2",Check lubrication system and Inspect compressor efficiency
+3861,31,187,0,1,0.028467,2,14.5646,33.3401,"s_4, s_7",Inspect turbine performance and Check cooling system
+3861,31,187,1,1,0.02734,3,14.5646,30.037,"s_4, s_7, s_8",Inspect turbine performance and Check cooling system and Inspect pressure system
+3861,31,187,2,1,0.028496,3,14.5646,31.9529,"s_4, s_7, s_3",Inspect turbine performance and Check cooling system and Reduce engine load
+4263,34,198,0,1,0.017515,2,14.9965,35.4957,"s_13, s_2",Check combustion stability and Inspect compressor efficiency
+4263,34,198,1,1,0.020058,2,14.9965,32.1038,"s_2, s_4",Inspect compressor efficiency and Inspect turbine performance
+4263,34,198,2,1,0.020739,2,14.9965,32.0895,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3862,31,188,0,1,0.012757,1,15.1134,30.7248,s_2,Inspect compressor efficiency
+3862,31,188,1,1,0.019746,2,15.1134,30.0808,"s_15, s_2",Check lubrication system and Inspect compressor efficiency
+3862,31,188,2,1,0.019783,2,15.1134,32.8406,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3863,31,189,0,1,0.013046,1,15.1997,31.1129,s_2,Inspect compressor efficiency
+3863,31,189,1,1,0.019651,2,15.1997,31.3131,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+3863,31,189,2,1,0.020013,2,15.1997,30.1803,"s_2, s_15",Inspect compressor efficiency and Check lubrication system
+3860,31,186,0,1,0.012632,1,15.5156,31.4147,s_2,Inspect compressor efficiency
+3860,31,186,1,1,0.016452,2,15.5156,30.3708,"s_2, s_3",Inspect compressor efficiency and Reduce engine load
+3860,31,186,2,1,0.01901,2,15.5156,33.4191,"s_7, s_2",Check cooling system and Inspect compressor efficiency
+3858,31,184,0,1,0.017615,2,15.7441,30.2876,"s_2, s_7",Inspect compressor efficiency and Check cooling system
+3858,31,184,1,1,0.01848,2,15.7441,31.8735,"s_2, s_21",Inspect compressor efficiency and Inspect overall engine health
+3858,31,184,2,1,0.019195,2,15.7441,32.3402,"s_2, s_8",Inspect compressor efficiency and Inspect pressure system
+9909,76,194,0,1,0.02452,3,15.8127,30.3238,"s_20, s_2, s_4",Check vibration levels and Inspect compressor efficiency and Inspect turbine performance
+9909,76,194,1,1,0.031062,3,15.8127,30.6986,"s_20, s_7, s_2",Check vibration levels and Check cooling system and Inspect compressor efficiency
+9909,76,194,2,1,0.032371,3,15.8127,30.4443,"s_20, s_2, s_15",Check vibration levels and Inspect compressor efficiency and Check lubrication system
+13096,100,198,0,1,0.030191,3,15.8256,30.9136,"s_9, s_21, s_7",Check fuel delivery system and Inspect overall engine health and Check cooling system
+13096,100,198,1,1,0.031678,3,15.8256,30.8788,"s_14, s_15, s_7",Inspect thermal conditions and Check lubrication system and Check cooling system
+13096,100,198,2,1,0.031843,3,15.8256,30.3225,"s_9, s_15, s_7",Check fuel delivery system and Check lubrication system and Check cooling system
