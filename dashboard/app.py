@@ -2,10 +2,12 @@ import streamlit as st
 from utils.load_data import load_all_data
 import pandas as pd
 import plotly.graph_objects as go
-
-# ==========================================
-# PAGE CONFIG
-# ==========================================
+# extra imports for image
+import pathlib
+import os                           # <-- add this line
+SCRIPT_DIR = pathlib.Path(__file__).parent.absolute()
+# enf here
+data = load_all_data()
 st.set_page_config(
     page_title="PHM Dashboard",
     page_icon="🔬",
@@ -13,13 +15,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
     
 )
-
-data = load_all_data()
-
-
-# ==========================================
-# CUSTOM CSS
-# ==========================================
 st.markdown("""
 <style>
             /* Hide Streamlit header & deploy button */
@@ -117,13 +112,52 @@ section[data-testid="stSidebar"] * {
     margin-top: 40px;
     font-size: 14px;
 }
+# add background here start 
+/* ---- Network / grid background (blueprint style) ---- */
+.stApp {
+    background-color: #0B1120;   /* fallback solid */
+    background-image:
+        linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;                /* spacing of grid lines */
+    background-position: 0 0;
+}
 
+/* ---- Scattered drifting dots (smaller & bright) ---- */
+.stApp::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.9;
+    background-image:
+        radial-gradient(circle at 12% 23%, rgba(56,189,248,0.7) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 78% 8%,  rgba(148,163,184,0.6) 2px, transparent 2px),
+        radial-gradient(circle at 45% 82%, rgba(56,189,248,0.55) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 93% 45%, rgba(148,163,184,0.5) 1px, transparent 1px),
+        radial-gradient(circle at 5%  70%, rgba(56,189,248,0.65) 2px, transparent 2px),
+        radial-gradient(circle at 67% 33%, rgba(148,163,184,0.55) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 25% 50%, rgba(56,189,248,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 80% 85%, rgba(148,163,184,0.35) 1px, transparent 1px);
+    background-size: 200px 200px;
+    animation: driftDots 12s ease-in-out infinite;
+}
+
+@keyframes driftDots {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(-20px, 25px) rotate(2deg); }
+    50%  { transform: translate(25px, -15px) rotate(-2deg); }
+    75%  { transform: translate(-15px, -30px) rotate(1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+   # end here
 </style>
 """, unsafe_allow_html=True)
 
-# ==========================================
-# SIDEBAR
-# ==========================================
 st.sidebar.title(" PHM Navigation")
 
 page = st.sidebar.radio(
@@ -143,10 +177,6 @@ st.sidebar.info(
     "Predictive Health Management System\n\n"
     "turbofan engine prognostics"
 )
-
-# ==========================================
-# HOME PAGE
-# ==========================================
 if page == " Home":
 
     st.markdown(
@@ -161,7 +191,7 @@ if page == " Home":
         unsafe_allow_html=True
     )
   
-      # Additional context for academic / technical audience
+      
     st.markdown("""
     <div style="
         background: rgba(30, 41, 59, 0.7);
@@ -179,10 +209,14 @@ if page == " Home":
     • Integrates Random Forest and LSTM models with SMOTE-based class balancing and DiCE counterfactual explanations to enable accurate and explainable predictive maintenance analytics.
     </div>
     """, unsafe_allow_html=True)
-    
-    # ==========================================
-    # OVERVIEW
-    # ==========================================
+
+        # Engine diagram banner
+    engine_img_path = os.path.join(SCRIPT_DIR, "dashboard_images", "engine.png")
+    if os.path.exists(engine_img_path):
+        st.image(engine_img_path, use_column_width=True, caption="Turbofan Engine Diagnostic Overlay")
+    else:
+        st.info("Engine diagram image not found.")
+   
     st.markdown(
         '<div class="section-header"> Dashboard Features</div>',
         unsafe_allow_html=True
@@ -221,7 +255,6 @@ if page == " Home":
        Perform comparative evaluation of Random Forest and LSTM models using standard regression metrics including RMSE, MAE, and coefficient of determination (R²).
         </div>
         """, unsafe_allow_html=True)
-
         st.markdown("""
         <div class="feature-box">
         <h4> AI Assistant</h4>
@@ -245,9 +278,6 @@ if page == " Home":
     </div>
     """, unsafe_allow_html=True)
 
-# ==========================================
-# OTHER PAGES
-# ==========================================
 elif page == " Real-time Monitoring":
 
     
@@ -276,25 +306,20 @@ elif page == " Real-time Monitoring":
         unsafe_allow_html=True
     )
 
-    # MODEL SELECTION
+ 
     model_choice = st.radio(
         "Select Prediction Model",
         ["Random Forest", "LSTM"],
         horizontal=True
     )
 
-    # ENGINE SELECTION
     engine_ids = sorted(test_data["Unit_ID"].unique())
     selected_engine = st.selectbox("Select Engine ID", engine_ids)
-
-    # FILTER ENGINE DATA
     engine_data = test_data[test_data["Unit_ID"] == selected_engine].sort_values("Cycle")
 
-    # CYCLE SELECTION
     max_cycle = int(engine_data["Cycle"].max())
     selected_cycle = st.slider("Select Cycle", min_value=1, max_value=max_cycle, value=max_cycle)
 
-    # CURRENT ROW
     current_row = engine_data[engine_data["Cycle"] == selected_cycle]
 
     # LOAD MODEL DATA
@@ -381,9 +406,7 @@ elif page == " Real-time Monitoring":
                               xaxis_title="Cycle", yaxis_title="Failure Probability")
     st.plotly_chart(fig_failure, use_container_width=True)
 
-# ==========================================
 # PAGE 2 — COUNTERFACTUAL EXPLANATIONS
-# ==========================================
 elif page == " Counterfactual Explanations":
 
     from PIL import Image
@@ -415,7 +438,7 @@ elif page == " Counterfactual Explanations":
     available_cf_ids = sorted(engine_cf["cf_id"].unique())
     selected_cf_id = st.selectbox("Select Counterfactual ID", available_cf_ids)
     selected_cf = engine_cf[engine_cf["cf_id"] == selected_cf_id].iloc[0]
-
+    
     st.markdown("---")
 
     # Left column: repair action, right column: metrics
@@ -523,16 +546,81 @@ elif page == " Counterfactual Explanations":
                 # Fallback to static image
                 image_path = os.path.join(SCRIPT_DIR, "dashboard_images", "before_after_3861_102.png")
                 if os.path.exists(image_path):
-                    st.image(Image.open(image_path), use_container_width=True)
+                    st.image(Image.open(image_path), use_column_width=True)
                 else:
                     st.warning("No before‑after data available for this counterfactual.")
         else:
             # Fallback to static image
             image_path = os.path.join(SCRIPT_DIR, "dashboard_images", "before_after_3861_102.png")
             if os.path.exists(image_path):
-                st.image(Image.open(image_path), use_container_width=True)
+                st.image(Image.open(image_path), use_column_width=True)
             else:
                 st.warning("No before‑after data available.")
+    else:  # LSTM – full sensor-level before vs after
+        lstm_cf_raw = data.get("lstm_cf_raw", pd.DataFrame())
+        test_data_full = data.get("test_data", pd.DataFrame())
+
+        if not lstm_cf_raw.empty and not test_data_full.empty:
+            cf_id = int(selected_cf["cf_id"])
+            engine_id = int(selected_cf["engine_id"])
+            cycle = int(selected_cf["cycle"])            # we need the cycle of the selected CF
+
+            # Get the original sensor values from the test set for that engine & cycle
+            orig_row = test_data_full[
+                (test_data_full["Unit_ID"] == engine_id) &
+                (test_data_full["Cycle"] == cycle)
+            ]
+            if orig_row.empty:
+                st.warning("Original test data row not found for this engine/cycle.")
+            else:
+                orig_row = orig_row.iloc[0]
+
+                # Map engine_id -> engine_position (sequential index)
+                sorted_engines = sorted(cf_data["engine_id"].unique())
+                engine_position = sorted_engines.index(engine_id) + 1
+                cf_number = cf_id + 1
+
+                cf_raw_row = lstm_cf_raw[
+                    (lstm_cf_raw["cf_number"] == cf_number) &
+                    (lstm_cf_raw["engine_position"] == engine_position)
+                ]
+
+                # Full sensor list (all 17)
+                all_sensors = [f"S_{i}" for i in range(1, 18)]
+
+                # Build before vector from test data
+                before_vals = [float(orig_row[s]) for s in all_sensors]
+
+                # Start with same values for after, then overwrite where we have CF data
+                after_vals = before_vals.copy()
+
+                if not cf_raw_row.empty:
+                    cf_raw_row = cf_raw_row.iloc[0]
+                    for s in all_sensors:
+                        sensor_num = s.replace("S_", "")
+                        orig_col = f"orig_s_{sensor_num}"
+                        cf_col = f"cf_s_{sensor_num}"
+                        if orig_col in cf_raw_row.index and cf_col in cf_raw_row.index:
+                            after_vals[all_sensors.index(s)] = float(cf_raw_row[cf_col])
+                # else: raw row not found -> after stays same as before (unchanged)
+
+                fig_ba = go.Figure()
+                fig_ba.add_trace(go.Bar(
+                    x=all_sensors, y=before_vals,
+                    name="Before", marker_color="#94A3B8"
+                ))
+                fig_ba.add_trace(go.Bar(
+                    x=all_sensors, y=after_vals,
+                    name="After", marker_color="#38BDF8"
+                ))
+                fig_ba.update_layout(
+                    title="Sensor Values: Before vs After Counterfactual (LSTM)",
+                    barmode="group", template="plotly_dark", height=500,
+                    xaxis_title="Sensor", yaxis_title="Scaled Sensor Value"
+                )
+                st.plotly_chart(fig_ba, use_container_width=True)
+        else:
+            st.warning("LSTM raw counterfactual data or test data not loaded.")
     # Feature Change Frequency (dynamic)
     st.markdown('<div class="section-header">Counterfactual Visualisations</div>', unsafe_allow_html=True)
 
@@ -614,9 +702,7 @@ elif page == " Counterfactual Explanations":
     fig_valid.update_layout(xaxis_title="Valid (1) / Invalid (0)", yaxis_title="Count", template="plotly_dark", height=400)
     st.plotly_chart(fig_valid, use_container_width=True)
 
-# ==========================================
 # PAGE 3 — Failure Imagination
-# ==========================================
 
 elif page == " Failure Imagination":
 
@@ -631,9 +717,7 @@ elif page == " Failure Imagination":
         f1_score
     )
 
-    # ==========================================
     # PAGE TITLE
-    # ==========================================
     st.markdown(
         '<div class="main-title">Failure Imagination</div>',
         unsafe_allow_html=True
@@ -694,19 +778,14 @@ elif page == " Failure Imagination":
     else:
         st.info("SMOTE training data not available. Please add train_failure_labeled.csv and train_smote_balanced.csv to the dashboard data folder.")
 
-
-    # ==========================================
     # MODEL SELECTION
-    # ==========================================
     model_choice = st.radio(
         "Select Failure Classifier",
         ["Random Forest", "LSTM"],
         horizontal=True
     )
 
-    # ==========================================
     # LOAD DATA
-    # ==========================================
     test_data = data["test_data"]
 
     if model_choice == "Random Forest":
@@ -723,9 +802,7 @@ elif page == " Failure Imagination":
 
         prob_col = "failure_prob_LSTM"
 
-    # ==========================================
     # MERGE TRUE LABELS
-    # ==========================================
     merged = pd.merge(
         failure_data,
         test_data[["Unit_ID", "Cycle", "failure"]],
@@ -739,9 +816,8 @@ elif page == " Failure Imagination":
     # Predicted labels using threshold 0.5
     y_pred = (y_prob >= 0.5).astype(int)
 
-    # ==========================================
     # COMPUTE METRICS
-    # ==========================================
+
     precision = precision_score(y_true, y_pred)
     recall = recall_score(y_true, y_pred)
     f1 = f1_score(y_true, y_pred)
@@ -754,9 +830,7 @@ elif page == " Failure Imagination":
         y_prob
     )
 
-    # ==========================================
-    # METRIC CARDS
-    # ==========================================
+  
     st.markdown("---")
 
     col1, col2, col3, col4 = st.columns(4)
@@ -795,14 +869,10 @@ elif page == " Failure Imagination":
 
     st.markdown("---")
 
-    # ==========================================
-    # CONFUSION MATRIX + ROC CURVE
-    # ==========================================
+   
     left_col, right_col = st.columns(2)
 
-    # ==========================================
-    # CONFUSION MATRIX
-    # ==========================================
+ 
     with left_col:
 
         st.markdown(
@@ -830,9 +900,6 @@ elif page == " Failure Imagination":
 
         st.plotly_chart(fig_cm, use_container_width=True)
 
-    # ==========================================
-    # ROC CURVE
-    # ==========================================
     with right_col:
 
         st.markdown(
@@ -872,9 +939,6 @@ elif page == " Failure Imagination":
 
     st.markdown("---")
 
-    # ==========================================
-    # PRECISION-RECALL CURVE
-    # ==========================================
     st.markdown(
         '<div class="section-header">Precision-Recall Curve</div>',
         unsafe_allow_html=True
@@ -902,9 +966,7 @@ elif page == " Failure Imagination":
 
     st.markdown("---")
 
-    # ==========================================
-    # FAILURE CLASS DISTRIBUTION
-    # ==========================================
+  
     st.markdown(
         '<div class="section-header">Failure Class Distribution</div>',
         unsafe_allow_html=True
@@ -930,17 +992,12 @@ elif page == " Failure Imagination":
 
     st.plotly_chart(fig_dist, use_container_width=True)
 
-# ==========================================
-# PAGE 4 — MODEL COMPARISON
-# ==========================================
+
 elif page == " Model Comparison":
 
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
 
-    # ==========================================
-    # PAGE TITLE
-    # ==========================================
     st.markdown(
         '<div class="main-title">Model Comparison</div>',
         unsafe_allow_html=True
@@ -953,9 +1010,7 @@ elif page == " Model Comparison":
         unsafe_allow_html=True
     )
 
-    # ==========================================
-    # LOAD DATA
-    # ==========================================
+
     rf_metrics = data["rf_rul_metrics"]
     lstm_metrics = data["lstm_regression_metrics"]
 
@@ -963,9 +1018,6 @@ elif page == " Model Comparison":
     lstm_rul = data["lstm_rul"]
     test_data = data["test_data"]
 
-    # ==========================================
-    # EXTRACT METRICS
-    # ==========================================
     rf_rmse = float(rf_metrics["rmse"].iloc[0])
     rf_mae = float(rf_metrics["mae"].iloc[0])
     rf_r2 = float(rf_metrics["r2"].iloc[0])
@@ -973,10 +1025,6 @@ elif page == " Model Comparison":
     lstm_rmse = float(lstm_metrics["rmse"].iloc[0])
     lstm_mae = float(lstm_metrics["mae"].iloc[0])
     lstm_r2 = float(lstm_metrics["r2"].iloc[0])
-
-    # ==========================================
-    # METRICS TABLE
-    # ==========================================
     st.markdown(
         '<div class="section-header">Regression Metrics Comparison</div>',
         unsafe_allow_html=True
@@ -997,9 +1045,6 @@ elif page == " Model Comparison":
 
     st.markdown("---")
 
-    # ==========================================
-    # RMSE / MAE / R² BAR CHART
-    # ==========================================
     st.markdown(
         '<div class="section-header">Performance Comparison</div>',
         unsafe_allow_html=True
@@ -1032,10 +1077,7 @@ elif page == " Model Comparison":
 
     st.markdown("---")
 
-    # ==========================================
-    # PREPARE LAST CYCLE DATA
-    # ==========================================
-    # True last-cycle RUL
+
     last_cycles = (
         test_data.groupby("Unit_ID")["Cycle"]
         .max()
@@ -1062,9 +1104,7 @@ elif page == " Model Comparison":
         on=["Unit_ID", "Cycle"]
     )
 
-    # ==========================================
     # SCATTER PLOTS
-    # ==========================================
     st.markdown(
         '<div class="section-header">Predicted vs True RUL</div>',
         unsafe_allow_html=True
@@ -1072,9 +1112,7 @@ elif page == " Model Comparison":
 
     col1, col2 = st.columns(2)
 
-    # ==========================================
     # RANDOM FOREST SCATTER
-    # ==========================================
     with col1:
 
         fig_rf = go.Figure()
@@ -1108,9 +1146,7 @@ elif page == " Model Comparison":
 
         st.plotly_chart(fig_rf, use_container_width=True)
 
-    # ==========================================
     # LSTM SCATTER
-    # ==========================================
     with col2:
 
         fig_lstm = go.Figure()
@@ -1143,18 +1179,14 @@ elif page == " Model Comparison":
 
         st.plotly_chart(fig_lstm, use_container_width=True)
 
-# ==========================================
-# PAGE 5 — AI ASSISTANT
-# ==========================================
+
 elif page == " AI Assistant":
 
     import os
     import google.generativeai as genai
     from dotenv import load_dotenv
 
-    # ==========================================
-    # PAGE TITLE
-    # ==========================================
+   
     st.markdown(
         '<div class="main-title">AI Assistant</div>',
         unsafe_allow_html=True
@@ -1163,21 +1195,17 @@ elif page == " AI Assistant":
     st.markdown(
         '<div class="subtitle">'
         'Ask natural-language questions about engine health, '
-        'failure risk, and predictive maintenance using Gemini AI.'
+        'failure risk, and predictive maintenance using AI.'
         '</div>',
         unsafe_allow_html=True
     )
 
-    # ==========================================
-    # LOAD ENV VARIABLES
-    # ==========================================
+  
     load_dotenv()
 
     api_key = os.getenv("GEMINI_API_KEY")
 
-    # ==========================================
-    # CHECK API KEY
-    # ==========================================
+  
     if not api_key:
 
         st.warning(
@@ -1188,14 +1216,10 @@ elif page == " AI Assistant":
 
     else:
 
-        # Configure Gemini
         genai.configure(api_key=api_key)
 
         model = genai.GenerativeModel("gemini-2.5-flash")
 
-        # ==========================================
-        # OPTIONAL ENGINE CONTEXT
-        # ==========================================
         st.markdown(
             '<div class="section-header">Engine Context</div>',
             unsafe_allow_html=True
@@ -1277,7 +1301,7 @@ elif page == " AI Assistant":
                 </div>
                 """, unsafe_allow_html=True)
 
-            # Context for Gemini
+            # Context For AI Assistant
             engine_context = f"""
             Engine ID: {selected_engine}
             Current Cycle: {latest_cycle}
@@ -1288,9 +1312,7 @@ elif page == " AI Assistant":
 
         st.markdown("---")
 
-        # ==========================================
-        # USER QUESTION
-        # ==========================================
+       
         st.markdown(
             '<div class="section-header">Ask a Question</div>',
             unsafe_allow_html=True
@@ -1302,9 +1324,7 @@ elif page == " AI Assistant":
 
         ask_button = st.button("Ask")
 
-        # ==========================================
-        # GENERATE RESPONSE
-        # ==========================================
+       
         if ask_button:
 
             if not user_question.strip():

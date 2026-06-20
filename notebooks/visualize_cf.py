@@ -149,11 +149,8 @@ def create_feature_frequency_plot(df, feature_pairs):
     plt.savefig(FEATURE_FREQ_FILE)
     plt.close()
 
-    print(f"  ✅ Saved: {FEATURE_FREQ_FILE}")
+    print(f"   Saved: {FEATURE_FREQ_FILE}")
 
-# ================================================================
-# SUMMARY TABLE
-# ================================================================
 def print_summary(df):
     print("\n[Phase 5] Visualization Summary...")
 
@@ -166,19 +163,11 @@ def print_summary(df):
     print(f"  Avg Proximity    : {avg_proximity}")
     print(f"  Avg Sparsity     : {avg_sparsity}")
 
-# ================================================================
-# MAIN
-# ================================================================
 if __name__ == "__main__":
 
-    # ------------------------------------------------------------
-    # Phase 2
-    # ------------------------------------------------------------
     df = load_cf_data()
 
-    # ------------------------------------------------------------
-    # Detect Features
-    # ------------------------------------------------------------
+
     feature_pairs = get_feature_pairs(df)
 
     if len(feature_pairs) == 0:
@@ -186,24 +175,14 @@ if __name__ == "__main__":
 
     print(f"  Features detected: {len(feature_pairs)}")
 
-    # ------------------------------------------------------------
-    # Phase 3
-    # ------------------------------------------------------------
+  
     create_before_after_plots(df, feature_pairs)
 
-    # ------------------------------------------------------------
-    # Phase 4
-    # ------------------------------------------------------------
+
     create_feature_frequency_plot(df, feature_pairs)
 
-    # ------------------------------------------------------------
-    # Phase 5
-    # ------------------------------------------------------------
     print_summary(df)
 
-    # ------------------------------------------------------------
-    # Final Summary
-    # ------------------------------------------------------------
     print("\n" + "=" * 70)
     print("COUNTERFACTUAL VISUALIZATION SUMMARY")
     print("=" * 70)
@@ -216,6 +195,6 @@ if __name__ == "__main__":
     print(f"   - {FEATURE_FREQ_FILE}")
 
     print("=" * 70)
-    print("✅ VISUALIZE_CF.PY COMPLETE")
+    print(" VISUALIZE_CF.PY COMPLETE")
     print("PROJECT PIPELINE COMPLETE")
     print("=" * 70)

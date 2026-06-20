@@ -1,9 +1,3 @@
-# ================================================================
-# FILE    : notebooks/save_scaled_csv.py
-# COMMAND : python notebooks/scaled_csv.py
-# PURPOSE : Save scaled train and test data as CSV files
-# ================================================================
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -45,5 +39,5 @@ print(f"Test  scaled shape : {test_scaled.shape}")
 print(f"Sensor range check (should be 0-1):")
 print(f"  S_2 min={train_scaled['s_2'].min():.3f} max={train_scaled['s_2'].max():.3f}")
 print(f"  S_4 min={train_scaled['s_4'].min():.3f} max={train_scaled['s_4'].max():.3f}")
-print(f"\n✅ Saved: data/train_scaled.csv")
-print(f"✅ Saved: data/test_scaled.csv")
+print(f"\n Saved: data/train_scaled.csv")
+print(f" Saved: data/test_scaled.csv")

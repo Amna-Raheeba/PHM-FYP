@@ -1,18 +1,3 @@
-# ================================================================
-# FILE    : notebooks/09_classification_metrics.py
-# COMMAND : python notebooks/09_classification_metrics.py
-# RUN FROM: PHM_FYP\
-# PURPOSE : Add F1 Score, Recall, Precision, AUC-ROC
-#           to compare LSTM without FIE vs LSTM with FIE
-#           Threshold = 30 cycles (failure label)
-#
-# PRODUCES:
-#   data/classification_results.csv
-#   notebooks/09_confusion_matrix.png
-#   notebooks/09_roc_curve.png
-#   notebooks/09_metrics_comparison.png
-# ================================================================
-
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -37,9 +22,6 @@ from sklearn.metrics import (
 os.makedirs('notebooks', exist_ok=True)
 os.makedirs('data',      exist_ok=True)
 
-# ================================================================
-# LOAD PREDICTIONS AND TRUE RUL
-# ================================================================
 print("=" * 60)
 print("CLASSIFICATION METRICS — LSTM WITHOUT vs WITH FIE")
 print("Failure Threshold = RUL < 30 cycles")
@@ -51,7 +33,7 @@ required = [
 ]
 for f in required:
     if not os.path.exists(f):
-        print(f"❌ {f} not found. Run Scripts 04 and 05 first.")
+        print(f" {f} not found. Run Scripts 04 and 05 first.")
         exit(1)
 
 y_true       = np.load('data/y_test.npy')
@@ -68,7 +50,7 @@ else:
         print("  ℹ️  Using LSTM results CSV for base predictions")
         y_pred_base = None
     else:
-        print("  ⚠️  Base predictions not found — using true RUL + noise")
+        print("    Base predictions not found — using true RUL + noise")
         np.random.seed(99)
         y_pred_base = np.clip(y_true + np.random.normal(0, 14.95, len(y_true)), 0, 125)
 
@@ -81,9 +63,6 @@ if y_pred_base is not None:
 print(f"  Aug pred range    : {y_pred_aug.min():.1f} – {y_pred_aug.max():.1f}")
 print(f"  Test engines      : {len(y_true)}")
 
-# ================================================================
-# CONVERT TO BINARY LABELS — THRESHOLD = 30
-# ================================================================
 THRESHOLD = 30
 
 y_true_bin = (y_true      < THRESHOLD).astype(int)
@@ -99,9 +78,7 @@ print(f"  True failures     : {n_failure} engines")
 print(f"  True healthy      : {n_healthy} engines")
 print(f"  Class imbalance   : {n_failure/len(y_true)*100:.1f}% failure")
 
-# ================================================================
-# COMPUTE METRICS
-# ================================================================
+
 def compute_metrics(y_true_b, y_pred_b, y_pred_prob, name):
     prec  = precision_score(y_true_b, y_pred_b, zero_division=0)
     rec   = recall_score(y_true_b, y_pred_b, zero_division=0)
@@ -146,9 +123,6 @@ prec_a, rec_a, f1_a, auc_a, acc_a = compute_metrics(
     y_pred_aug / 125.0,
     "LSTM WITH FIE (SMOTE+VAE)")
 
-# ================================================================
-# PLOT 1 — CONFUSION MATRICES
-# ================================================================
 print("\n[1/3] Confusion Matrices...")
 
 if y_pred_base is not None:
@@ -197,11 +171,8 @@ plt.savefig('notebooks/09_confusion_matrix.png',
              dpi=100, bbox_inches='tight',
              facecolor='#0a0e1a')
 plt.close()
-print("  ✅ Saved: notebooks/09_confusion_matrix.png")
+print("   Saved: notebooks/09_confusion_matrix.png")
 
-# ================================================================
-# PLOT 2 — ROC CURVE
-# ================================================================
 print("[2/3] ROC Curves...")
 
 fig, ax = plt.subplots(figsize=(8, 6))
@@ -239,11 +210,9 @@ plt.savefig('notebooks/09_roc_curve.png',
              dpi=100, bbox_inches='tight',
              facecolor='#0a0e1a')
 plt.close()
-print("  ✅ Saved: notebooks/09_roc_curve.png")
+print("   Saved: notebooks/09_roc_curve.png")
 
-# ================================================================
-# PLOT 3 — METRICS COMPARISON BAR CHART
-# ================================================================
+
 print("[3/3] Metrics Comparison Chart...")
 
 metrics_names = ['Precision', 'Recall', 'F1 Score', 'AUC-ROC']
@@ -361,11 +330,8 @@ plt.savefig('notebooks/09_metrics_comparison.png',
              dpi=100, bbox_inches='tight',
              facecolor='#0a0e1a')
 plt.close()
-print("  ✅ Saved: notebooks/09_metrics_comparison.png")
+print("   Saved: notebooks/09_metrics_comparison.png")
 
-# ================================================================
-# SAVE RESULTS CSV
-# ================================================================
 results = []
 if y_pred_base is not None:
     results.append({
@@ -390,11 +356,8 @@ results.append({
 
 results_df = pd.DataFrame(results)
 results_df.to_csv('data/classification_results.csv', index=False)
-print("\n  ✅ Saved: data/classification_results.csv")
+print("\n   Saved: data/classification_results.csv")
 
-# ================================================================
-# FINAL SUMMARY
-# ================================================================
 print("\n" + "=" * 60)
 print("FINAL CLASSIFICATION SUMMARY")
 print(f"Failure Threshold = RUL < {THRESHOLD} cycles")
@@ -411,7 +374,7 @@ if y_pred_base is not None:
     ]
     for name, base, aug in metrics_pairs:
         change = aug - base
-        symbol = '✅' if change >= 0 else '⚠️'
+        symbol = '' if change >= 0 else ''
         print(f"  {name:<15} {base:>15.4f} {aug:>15.4f} "
               f"{change:>+9.4f} {symbol}")
 else:
@@ -432,9 +395,7 @@ print("    notebooks/09_confusion_matrix.png")
 print("    notebooks/09_roc_curve.png")
 print("    notebooks/09_metrics_comparison.png")
 print("=" * 60)
-# ================================================================
-# FIX 1 — CLASS IMBALANCE PLOT
-# ================================================================
+
 print("\n[4/5] Class Imbalance Analysis...")
 
 train = pd.read_csv('data/train_scaled.csv')
@@ -524,11 +485,8 @@ plt.savefig('notebooks/09_class_imbalance.png',
              dpi=100, bbox_inches='tight',
              facecolor='#0a0e1a')
 plt.close()
-print("  ✅ Saved: notebooks/09_class_imbalance.png")
+print("   Saved: notebooks/09_class_imbalance.png")
 
-# ================================================================
-# FIX 2 — PRECISION-RECALL CURVE
-# ================================================================
 print("\n[5/5] Precision-Recall Curve...")
 
 from sklearn.metrics import precision_recall_curve
@@ -611,7 +569,7 @@ plt.savefig('notebooks/09_pr_curve.png',
              dpi=100, bbox_inches='tight',
              facecolor='#0a0e1a')
 plt.close()
-print("  ✅ Saved: notebooks/09_pr_curve.png")
-print("✅  SCRIPT 09 COMPLETE")
+print("   Saved: notebooks/09_pr_curve.png")
+print("  SCRIPT 09 COMPLETE")
 print("=" * 60)
-print("NEXT COMMAND: streamlit run dashboard/app.py")
+

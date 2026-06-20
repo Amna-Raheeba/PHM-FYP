@@ -1,10 +1,3 @@
-# ================================================================
-# FILE    : notebooks/07b_fd003.py
-# COMMAND : python notebooks/07b_fd003.py
-# PURPOSE : Train and save BEST results for FD003 dataset
-#           Runs 3 times, keeps best LSTM result automatically
-# ================================================================
-
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -201,7 +194,7 @@ for attempt in range(3):
         best_mae  = m
         best_ns   = n
         model.save('models/lstm_FD003.keras')
-        print(f"    ✅ New best — saved")
+        print(f"     New best — saved")
 
 print(f"\nBest LSTM RMSE = {best_rmse:.2f}")
 
@@ -213,7 +206,7 @@ result = {
     'lstm_rmse': best_rmse, 'lstm_mae': best_mae,
 }
 pd.DataFrame([result]).to_csv('data/results_FD003.csv', index=False)
-print("✅ Saved: data/results_FD003.csv")
+print(" Saved: data/results_FD003.csv")
 
 print("\n" + "="*50)
 print("FD003 FINAL RESULTS:")

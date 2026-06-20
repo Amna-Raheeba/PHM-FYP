@@ -1,5 +1,3 @@
-# Quick script to evaluate saved FD002 models
-# and generate results_FD002.csv
 import numpy as np
 import pandas as pd
 import joblib
@@ -123,7 +121,7 @@ rmse_lstm = float(np.sqrt(mean_squared_error(y_test, p_lstm)))
 mae_lstm  = float(mean_absolute_error(y_test, p_lstm))
 print(f"  LSTM RMSE={rmse_lstm:.2f}")
 
-# Save results
+
 result = {
     'dataset':   'FD002',
     'rf_rmse':   rmse_rf,   'rf_mae':   mae_rf,
@@ -140,4 +138,4 @@ print(f"  XGB  RMSE = {rmse_xgb:.2f}")
 print(f"  LSTM RMSE = {rmse_lstm:.2f}")
 print(f"  Literature: RMSE ~ 26")
 print("="*50)
-print("✅ Saved: data/results_FD002.csv")
+print(" Saved: data/results_FD002.csv")

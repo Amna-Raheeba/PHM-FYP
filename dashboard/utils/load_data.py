@@ -1,27 +1,10 @@
 import pandas as pd
-import streamlit as st
 import os
-
-
-# ==========================================
-# BASE PATHS
-# ==========================================
-
 DATA_PATH = "dashboard/dashboard_data"
 
-
-# ==========================================
-# LOAD ALL DATA
-# ==========================================
-
-@st.cache_data
 def load_all_data():
 
     data = {}
-
-    # ======================================
-    # RANDOM FOREST FILES
-    # ======================================
 
     try:
         data["rf_rul"] = pd.read_csv(
@@ -77,9 +60,7 @@ def load_all_data():
         )
     except:
         data["train_smote_balanced"] = pd.DataFrame()
-    # ======================================
-    # LSTM FILES
-    # ======================================
+
 
     try:
         data["lstm_rul"] = pd.read_csv(
@@ -115,11 +96,13 @@ def load_all_data():
         )
     except:
         data["cf_lstm"] = pd.DataFrame()
-
-    # ======================================
-    # MAIN TEST DATA
-    # ======================================
-
+        
+    try:
+        data["lstm_cf_raw"] = pd.read_csv(
+            os.path.join(DATA_PATH, "lstm_cf_raw.csv")
+        )
+    except:
+        data["lstm_cf_raw"] = pd.DataFrame()
     try:
         data["test_data"] = pd.read_csv(
             os.path.join(DATA_PATH, "test_with_rul_failure.csv")

@@ -1,4 +1,3 @@
-# check_data.py
 import pandas as pd
 
 df = pd.read_csv("data/combined_with_failure.csv")

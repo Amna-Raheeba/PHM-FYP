@@ -1,18 +1,3 @@
-# ============================================================
-# FILE: 04_lstm.py
-# FOLDER: PHM_FYP/notebooks/
-# PURPOSE: Train LSTM deep learning model — your BEST model.
-#          LSTM understands TIME SEQUENCES of sensor degradation.
-# RUN IN: VS Code terminal
-# COMMAND: python notebooks/04_lstm.py
-#
-# FIX APPLIED:
-#   Validation now splits by ENGINE ID instead of random windows.
-#   Loads engine_ids.npy saved by Script 02.
-#   20 complete engines held out for validation — no window overlap.
-#   EarlyStopping now evaluates on genuinely unseen engines.
-# ============================================================
-
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -39,7 +24,7 @@ for f in ['data/X_train_seq.npy', 'data/y_train.npy',
           'data/X_test_seq.npy',  'data/y_test.npy',
           'data/engine_ids.npy']:
     if not os.path.exists(f):
-        print(f"❌ {f} not found. Run Script 02 first.")
+        print(f" {f} not found. Run Script 02 first.")
         exit(1)
 
 X_train_all  = np.load('data/X_train_seq.npy')   # shape: (samples, 30, 14)
@@ -52,26 +37,6 @@ print(f"Training data shape : {X_train_all.shape}")
 print(f"Test data shape     : {X_test.shape}")
 print(f"y_train range       : {y_train_all.min():.0f} – {y_train_all.max():.0f}")
 
-# ============================================================
-# ENGINE-BASED VALIDATION SPLIT  ← FIX APPLIED HERE
-#
-# OLD CODE (caused leakage):
-#   X_train, X_val, y_train, y_val = train_test_split(
-#       X_train_all, y_train_all, test_size=0.2, random_state=42)
-#
-# WHY IT WAS WRONG:
-#   Windows from same engine share 29/30 cycles.
-#   Random split puts Window 5 in training and Window 6 in
-#   validation — almost identical data. EarlyStopping triggers
-#   early based on fake good validation loss. Model seems to
-#   converge perfectly but validation was not truly unseen.
-#
-# NEW CODE (engine-based):
-#   Hold out 20 complete engines for validation.
-#   All windows from engines 1-80 → training.
-#   All windows from engines 81-100 → validation (random selection).
-#   Zero overlap. EarlyStopping now sees genuinely new engines.
-# ============================================================
 unique_engines = np.unique(engine_ids)
 np.random.seed(42)
 val_engines   = np.random.choice(unique_engines,
@@ -90,15 +55,11 @@ y_val   = y_train_all[val_mask]
 print(f"\nEngine-based validation split:")
 print(f"  Training engines  : {len(train_engines)}  → {X_train.shape[0]} windows")
 print(f"  Validation engines: {len(val_engines)}   → {X_val.shape[0]} windows")
-print(f"  No window overlap between train and val ✅")
+print(f"  No window overlap between train and val ")
 
 n_timesteps = X_train.shape[1]   # 30
 n_features  = X_train.shape[2]   # 14
 
-# ============================================================
-# BUILD BILSTM MODEL
-# (Architecture unchanged — only validation split was fixed)
-# ============================================================
 
 def build_lstm_model(n_timesteps, n_features):
     model = Sequential([
@@ -111,8 +72,7 @@ def build_lstm_model(n_timesteps, n_features):
         Dropout(0.3),
         BatchNormalization(),
 
-        # LAYER 2: LSTM
-        # return_sequences=False → only return the final timestep output
+        
         LSTM(64, return_sequences=False),
         Dropout(0.2),
         BatchNormalization(),
@@ -133,10 +93,6 @@ def build_lstm_model(n_timesteps, n_features):
 model = build_lstm_model(n_timesteps, n_features)
 model.summary()
 
-# ============================================================
-# CALLBACKS
-# EarlyStopping now monitors genuinely unseen validation engines
-# ============================================================
 
 os.makedirs('models', exist_ok=True)
 
@@ -162,9 +118,7 @@ callbacks = [
     )
 ]
 
-# ============================================================
-# TRAIN THE MODEL
-# ============================================================
+
 
 print("\nTraining LSTM model (engine-based validation)...")
 print("(This may take 5-20 minutes depending on your computer...)")
@@ -178,11 +132,8 @@ history = model.fit(
     verbose=1
 )
 
-print(f"\n✅ Training finished after {len(history.history['loss'])} epochs")
+print(f"\n Training finished after {len(history.history['loss'])} epochs")
 
-# ============================================================
-# TRAINING HISTORY PLOT
-# ============================================================
 
 os.makedirs('notebooks', exist_ok=True)
 
@@ -205,11 +156,9 @@ axes[1].legend()
 plt.tight_layout()
 plt.savefig('notebooks/04_lstm_training.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("✅ Saved: notebooks/04_lstm_training.png")
+print(" Saved: notebooks/04_lstm_training.png")
 
-# ============================================================
-# EVALUATION
-# ============================================================
+
 
 def nasa_score(y_true, y_pred):
     error = y_pred - y_true
@@ -232,9 +181,6 @@ print(f"  MAE        = {mae_lstm:.2f}   (literature baseline: ~15)")
 print(f"  NASA Score = {score_lstm:.0f}  (literature baseline: ~500)")
 print("=" * 60)
 
-# ============================================================
-# PREDICTION SCATTER PLOT
-# ============================================================
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
@@ -257,11 +203,9 @@ axes[1].legend()
 plt.tight_layout()
 plt.savefig('notebooks/04_lstm_scatter.png', dpi=150, bbox_inches='tight')
 plt.close()
-print("✅ Saved: notebooks/04_lstm_scatter.png")
+print(" Saved: notebooks/04_lstm_scatter.png")
 
-# ============================================================
-# SAVE RESULTS
-# ============================================================
+
 
 pd.DataFrame([{
     'model':      'LSTM',
@@ -272,20 +216,15 @@ pd.DataFrame([{
 
 np.save('data/lstm_predictions.npy', y_pred)
 
-print("✅ Saved: data/lstm_results.csv")
-print("✅ Saved: data/lstm_predictions.npy")
-print("✅ Saved: models/lstm_final.keras")
+print(" Saved: data/lstm_results.csv")
+print(" Saved: data/lstm_predictions.npy")
+print(" Saved: models/lstm_final.keras")
 
 print("\n" + "=" * 60)
-print("✅ STEP 4 COMPLETE — LSTM DONE!")
+print(" STEP 4 COMPLETE — LSTM DONE!")
 print("=" * 60)
 print("Next: Run notebooks/05_smote_vae.py  (Failure Imagination Engine)")
-# ============================================================
-# FINAL RETRAIN ON ALL DATA
-# Use best epoch found by engine-based early stopping,
-# then retrain on ALL 17731 windows for that many epochs.
-# This recovers the performance lost from holding out engines.
-# ============================================================
+
 best_epoch = len(history.history['loss'])
 print(f"\nRetraining on ALL {len(X_train_all)} windows for {best_epoch} epochs...")
 
@@ -320,6 +259,6 @@ if rmse_full < rmse_lstm:
         'MAE': mae_full,
         'NASA_Score': ns_full
     }]).to_csv('data/lstm_results.csv', index=False)
-    print("✅ Full retrain model saved — better result")
+    print(" Full retrain model saved — better result")
 else:
-    print("✅ Engine-split model kept — already optimal")
+    print(" Engine-split model kept — already optimal")

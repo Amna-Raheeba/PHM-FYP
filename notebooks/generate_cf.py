@@ -1,27 +1,3 @@
-# ================================================================
-# FILE    : notebooks/generate_cf.py
-# COMMAND : python notebooks/generate_cf.py
-# RUN FROM: D:\PHM-FYP\
-# ================================================================
-# PURPOSE:
-# Generate stable counterfactual explanations for failing engines
-# using your trained lstm_augmented.keras model.
-#
-# INPUT:
-#   - data/combined_with_failure.csv
-#   - models/lstm_augmented.keras
-#   - models/scaler.pkl
-#
-# OUTPUT:
-#   - data/cf_raw.csv
-#
-# METHOD:
-#   - Uses custom perturbation-based CF generation
-#   - Fully compatible with your LSTM model
-#   - No DiCE / No Alibi / No OmniXAI required
-#   - Uses exact trained features
-# ================================================================
-
 import os
 import warnings
 import numpy as np
@@ -33,10 +9,7 @@ from tensorflow.keras.models import load_model
 
 warnings.filterwarnings("ignore")
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
-
-# ================================================================
 # CONFIGURATION
-# ================================================================
 DATA_FILE = "data/combined_with_failure.csv"
 MODEL_FILE = "models/lstm_augmented.keras"
 SCALER_FILE = "models/scaler.pkl"
@@ -50,10 +23,7 @@ SEARCH_ITERATIONS = 300
 
 np.random.seed(42)
 tf.random.set_seed(42)
-
-# ================================================================
 # EXACT TRAINED FEATURES (FROM feature_cols.pkl)
-# ================================================================
 FEATURE_COLUMNS = [
     'setting_1',
     'setting_2',
@@ -73,17 +43,10 @@ FEATURE_COLUMNS = [
     's_21'
 ]
 
-# ================================================================
-# PHASE 1
-# ================================================================
 print("=" * 70)
 print("PHASE 1 — CUSTOM LSTM COUNTERFACTUAL GENERATOR")
 print("=" * 70)
 
-
-# ================================================================
-# FUNCTION 1 — LOAD DATA + MODEL + SCALER
-# ================================================================
 def load_data_and_model():
     print("\n[Phase 2] Loading data, model, and scaler...")
 
@@ -107,16 +70,12 @@ def load_data_and_model():
 
     print(f"  Dataset shape     : {df.shape}")
     print(f"  Features used     : {len(FEATURE_COLUMNS)}")
-    print(f"  Model loaded      : ✅")
-    print(f"  Scaler loaded     : ✅")
+    print(f"  Model loaded      : ")
+    print(f"  Scaler loaded     : ")
     print(f"  Model input shape : {model.input_shape}")
 
     return df, model, scaler
 
-
-# ================================================================
-# FUNCTION 2 — FILTER FAILURE CASES
-# ================================================================
 def filter_failure_cases(df):
     print("\n[Phase 3] Filtering failure engines...")
 
@@ -134,10 +93,6 @@ def filter_failure_cases(df):
 
     return failing_df
 
-
-# ================================================================
-# FUNCTION 3 — CREATE LSTM INPUT SEQUENCE
-# ================================================================
 def create_sequence(flat_sample):
     """
     Converts one flat sample into (1,30,16) shape
@@ -146,19 +101,12 @@ def create_sequence(flat_sample):
     seq = np.tile(flat_sample, (SEQ_LEN, 1))
     return seq.reshape(1, SEQ_LEN, len(FEATURE_COLUMNS)).astype(np.float32)
 
-
-# ================================================================
-# FUNCTION 4 — PREDICT RUL
-# ================================================================
 def predict_rul(model, flat_sample):
     seq = create_sequence(flat_sample)
     pred = model.predict(seq, verbose=0).flatten()[0]
     return float(pred)
 
 
-# ================================================================
-# FUNCTION 5 — GENERATE COUNTERFACTUALS
-# ================================================================
 def generate_counterfactuals(model, original_sample):
     cf_results = []
 
@@ -220,8 +168,6 @@ def generate_counterfactuals(model, original_sample):
             "original_rul": round(original_pred, 4),
             "cf_predicted_rul": round(best_pred, 4)
         }
-
-        # Save feature changes
         for feat, orig_val, cf_val in zip(
             FEATURE_COLUMNS,
             original_sample,
@@ -234,10 +180,6 @@ def generate_counterfactuals(model, original_sample):
 
     return cf_results
 
-
-# ================================================================
-# FUNCTION 6 — SAVE RESULTS
-# ================================================================
 def save_results(results):
     print("\n[Phase 5] Saving results...")
 
@@ -248,35 +190,19 @@ def save_results(results):
     output_df = pd.DataFrame(results)
     output_df.to_csv(OUTPUT_FILE, index=False)
 
-    print(f"  ✅ Saved: {OUTPUT_FILE}")
+    print(f"   Saved: {OUTPUT_FILE}")
 
-
-# ================================================================
-# MAIN PIPELINE
-# ================================================================
-if __name__ == "__main__":
-
-    # ------------------------------------------------------------
-    # Phase 2
-    # ------------------------------------------------------------
+if 
     df, model, scaler = load_data_and_model()
 
-    # ------------------------------------------------------------
-    # Scale using original scaler
-    # ------------------------------------------------------------
+
     scaled_features = scaler.transform(df[FEATURE_COLUMNS])
 
     scaled_df = df.copy()
     scaled_df[FEATURE_COLUMNS] = scaled_features
 
-    # ------------------------------------------------------------
-    # Phase 3
-    # ------------------------------------------------------------
     failing_df = filter_failure_cases(scaled_df)
 
-    # ------------------------------------------------------------
-    # Phase 4
-    # ------------------------------------------------------------
     print("\n[Phase 4] Generating counterfactuals...")
 
     all_results = []
@@ -309,16 +235,10 @@ if __name__ == "__main__":
                 )
 
         except Exception as e:
-            print(f"    ⚠️ Error: {str(e)}")
+            print(f"     Error: {str(e)}")
 
-    # ------------------------------------------------------------
-    # Phase 5
-    # ------------------------------------------------------------
     save_results(all_results)
 
-    # ------------------------------------------------------------
-    # FINAL SUMMARY
-    # ------------------------------------------------------------
     print("\n" + "=" * 70)
     print("COUNTERFACTUAL GENERATION SUMMARY")
     print("=" * 70)
@@ -328,6 +248,5 @@ if __name__ == "__main__":
     print(f"Total CFs generated : {len(all_results)}")
     print(f"Saved file          : {OUTPUT_FILE}")
     print("=" * 70)
-    print("✅ GENERATE_CF.PY COMPLETE")
-    print("NEXT → python notebooks/evaluate_cf.py")
+    print(" GENERATE_CF.PY COMPLETE")
     print("=" * 70)

@@ -1,40 +1,14 @@
-# ================================================================
-# FILE    : notebooks/add_repair_actions.py
-# COMMAND : python notebooks/add_repair_actions.py
-# RUN FROM: D:\PHM-FYP\
-# ================================================================
-# PURPOSE:
-# Add repair action recommendations to generated counterfactuals
-#
-# INPUT:
-#   - data/cf_raw.csv
-#
-# OUTPUT:
-#   - data/cf_with_repair.csv
-#
-# DESCRIPTION:
-#   Detect changed sensors between original and CF
-#   Map sensor changes to maintenance recommendations
-#   Append repair_actions column
-# ================================================================
-
 import os
 import warnings
 import pandas as pd
 
 warnings.filterwarnings("ignore")
 
-# ================================================================
-# CONFIG
-# ================================================================
 CF_RAW_FILE = "data/cf_raw.csv"
 OUTPUT_FILE = "data/cf_with_repair.csv"
 
 CHANGE_THRESHOLD = 1e-6
 
-# ================================================================
-# REPAIR ACTION MAP
-# ================================================================
 REPAIR_ACTIONS = {
     "setting_1": "Adjust operational setting",
     "setting_2": "Optimize operating conditions",
@@ -54,16 +28,10 @@ REPAIR_ACTIONS = {
     "s_21": "Inspect overall engine health",
 }
 
-# ================================================================
-# PHASE 1
-# ================================================================
 print("=" * 70)
 print("PHASE 1 — ADD REPAIR ACTIONS TO COUNTERFACTUALS")
 print("=" * 70)
 
-# ================================================================
-# LOAD FILE
-# ================================================================
 def load_data():
     print("\n[Phase 2] Loading files...")
 
@@ -77,9 +45,6 @@ def load_data():
 
     return cf_raw
 
-# ================================================================
-# DETECT CHANGED FEATURES
-# ================================================================
 def detect_changed_features(row):
     changed_features = []
 
@@ -98,9 +63,7 @@ def detect_changed_features(row):
 
     return changed_features
 
-# ================================================================
-# MAP FEATURES TO REPAIR ACTIONS
-# ================================================================
+
 def generate_repair_actions(changed_features):
     actions = []
 
@@ -118,9 +81,6 @@ def generate_repair_actions(changed_features):
 
     return " and ".join(actions)
 
-# ================================================================
-# PROCESS ALL COUNTERFACTUALS
-# ================================================================
 def enrich_with_repairs(cf_raw):
     print("\n[Phase 3] Generating repair actions...")
 
@@ -146,9 +106,6 @@ def enrich_with_repairs(cf_raw):
 
     return enriched_df
 
-# ================================================================
-# SAVE OUTPUT
-# ================================================================
 def save_output(df):
     print("\n[Phase 4] Saving enriched file...")
 
@@ -156,11 +113,8 @@ def save_output(df):
 
     df.to_csv(OUTPUT_FILE, index=False)
 
-    print(f"  ✅ Saved: {OUTPUT_FILE}")
+    print(f"   Saved: {OUTPUT_FILE}")
 
-# ================================================================
-# SUMMARY
-# ================================================================
 def print_summary(df):
     print("\n" + "=" * 70)
     print("COUNTERFACTUAL REPAIR ACTION SUMMARY")
@@ -180,30 +134,19 @@ def print_summary(df):
     print(f"Saved output          : {OUTPUT_FILE}")
 
     print("=" * 70)
-    print("✅ ADD_REPAIR_ACTIONS.PY COMPLETE")
+    print(" ADD_REPAIR_ACTIONS.PY COMPLETE")
     print("=" * 70)
 
-# ================================================================
-# MAIN
-# ================================================================
 if __name__ == "__main__":
 
-    # ------------------------------------------------------------
-    # Phase 2
-    # ------------------------------------------------------------
+   
     cf_raw = load_data()
 
-    # ------------------------------------------------------------
-    # Phase 3
-    # ------------------------------------------------------------
+  
     enriched_df = enrich_with_repairs(cf_raw)
 
-    # ------------------------------------------------------------
-    # Phase 4
-    # ------------------------------------------------------------
+  
     save_output(enriched_df)
 
-    # ------------------------------------------------------------
-    # Phase 5
-    # ------------------------------------------------------------
+   
     print_summary(enriched_df)

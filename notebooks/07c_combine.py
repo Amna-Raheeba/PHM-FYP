@@ -1,10 +1,3 @@
-# ================================================================
-# FILE    : notebooks/07c_combine.py
-# COMMAND : python notebooks/07c_combine.py
-# PURPOSE : Combine FD001, FD002, FD003 results into final table
-#           Run AFTER 07a and 07b are both complete
-# ================================================================
-
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -14,8 +7,6 @@ import os
 
 os.makedirs('notebooks', exist_ok=True)
 
-# ── LOAD ALL RESULTS ──
-# FD001 from existing saved files
 fd001 = {'dataset':'FD001','rf_rmse':18.48,'xgb_rmse':18.69,'lstm_rmse':14.33}
 if os.path.exists('data/rf_xgb_results.csv'):
     try:
@@ -35,17 +26,17 @@ if os.path.exists('data/lstm_results.csv'):
 fd002 = None
 if os.path.exists('data/results_FD002.csv'):
     fd002 = pd.read_csv('data/results_FD002.csv').iloc[0].to_dict()
-    print(f"✅ FD002 loaded: LSTM RMSE={fd002['lstm_rmse']:.2f}")
+    print(f" FD002 loaded: LSTM RMSE={fd002['lstm_rmse']:.2f}")
 else:
-    print("❌ FD002 results not found. Run 07a_fd002.py first.")
+    print(" FD002 results not found. Run 07a_fd002.py first.")
 
 # FD003 from 07b
 fd003 = None
 if os.path.exists('data/results_FD003.csv'):
     fd003 = pd.read_csv('data/results_FD003.csv').iloc[0].to_dict()
-    print(f"✅ FD003 loaded: LSTM RMSE={fd003['lstm_rmse']:.2f}")
+    print(f" FD003 loaded: LSTM RMSE={fd003['lstm_rmse']:.2f}")
 else:
-    print("❌ FD003 results not found. Run 07b_fd003.py first.")
+    print(" FD003 results not found. Run 07b_fd003.py first.")
 
 all_results = [fd001]
 if fd002: all_results.append(fd002)
@@ -68,7 +59,7 @@ print(f"  {'-'*8} {'-'*8} {'-'*9} {'-'*10} {'-'*9} {'-'*10}")
 for r in all_results:
     ds      = r['dataset']
     lit_ref = lit.get(ds, 12.0)
-    status  = "✅ beats" if r['lstm_rmse'] < lit_ref else "⚠️  above"
+    status  = " beats" if r['lstm_rmse'] < lit_ref else "⚠️  above"
     print(f"  {ds:8s} {r['rf_rmse']:8.2f} {r['xgb_rmse']:9.2f} "
           f"{r['lstm_rmse']:10.2f} {lit_ref:9.1f} {status:>10}")
 
@@ -78,7 +69,7 @@ print("="*70)
 # ── SAVE COMBINED ──
 pd.DataFrame(all_results).to_csv(
     'data/multi_dataset_results.csv', index=False)
-print("\n✅ Saved: data/multi_dataset_results.csv")
+print("\n Saved: data/multi_dataset_results.csv")
 
 # ── CHART ──
 datasets   = [r['dataset']   for r in all_results]
@@ -109,7 +100,6 @@ ax.legend()
 plt.tight_layout()
 plt.savefig('notebooks/07_multi_dataset.png', dpi=100, bbox_inches='tight')
 plt.close()
-print("✅ Saved: notebooks/07_multi_dataset.png")
+print(" Saved: notebooks/07_multi_dataset.png")
 
-print("\n✅ COMBINATION COMPLETE")
-print("NEXT: streamlit run dashboard/app.py")
+print("\n COMBINATION COMPLETE")

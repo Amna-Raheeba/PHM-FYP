@@ -1,9 +1,3 @@
-# ================================================================
-# FILE    : notebooks/fix_flat_features.py
-# COMMAND : python notebooks/fix_flat_features.py
-# RUN FROM: PHM_FYP\
-# ================================================================
-
 import pandas as pd
 import numpy as np
 import joblib, os
@@ -15,7 +9,7 @@ print("Loading clean training data...")
 for f in ['data/train_FD001_clean.csv', 'data/test_FD001_clean.csv',
           'data/rul_FD001.csv', 'models/scaler.pkl', 'models/feature_cols.pkl']:
     if not os.path.exists(f):
-        print(f"❌ {f} not found.")
+        print(f" {f} not found.")
         exit(1)
 
 train        = pd.read_csv('data/train_FD001_clean.csv')
@@ -33,20 +27,6 @@ print(f"RUL range   : {train['RUL'].min():.0f} – {train['RUL'].max():.0f}")
 train[FEATURE_COLS] = scaler.transform(train[FEATURE_COLS])
 test[FEATURE_COLS]  = scaler.transform(test[FEATURE_COLS])
 
-# ----------------------------------------------------------------
-# THE FIX:
-# For TRAINING flat features:
-#   We slide a window of 30 cycles across each engine — same as LSTM.
-#   For each window, the label = RUL at the END of that window.
-#   We take ALL windows, not just the last row.
-#   This gives us many samples per engine with varied RUL labels.
-#
-# WHY old code gave all zeros:
-#   Old code took .tail(1) — the very last row of each engine.
-#   The last row of every training engine = RUL 0 (failure point).
-#   So all 100 labels were 0. That is why RMSE was 86.
-# ----------------------------------------------------------------
-
 def make_train_flat(df, seq_len):
     """
     For each engine, take the LAST seq_len cycles.
@@ -57,9 +37,6 @@ def make_train_flat(df, seq_len):
     for uid in sorted(df['unit_nr'].unique()):
         eng = df[df['unit_nr'] == uid].sort_values('time_cycles')
 
-        # Take a window from the MIDDLE of the engine's life
-        # specifically: the window ending at 75% of total cycles
-        # This gives a meaningful RUL label (not 0, not 125)
         total = len(eng)
         end_idx = max(seq_len, int(total * 0.75))
         end_idx = min(end_idx, total)
@@ -126,7 +103,7 @@ print(f"  X_test_flat  : {X_test_flat.shape}")
 print(f"  y_test range : {y_test.min():.0f} – {y_test.max():.0f}")
 
 if y_train_flat.max() == 0:
-    print("\n❌ Still all zeros — something is wrong with the RUL column.")
+    print("\n Still all zeros — something is wrong with the RUL column.")
     exit(1)
 
 # Save
@@ -135,9 +112,9 @@ np.save('data/y_train_flat.npy', y_train_flat)
 np.save('data/X_test_flat.npy',  X_test_flat)
 np.save('data/y_test.npy',        y_test)
 
-print("\n✅ Fixed files saved successfully.")
+print("\n Fixed files saved successfully.")
 print("\n" + "=" * 50)
-print("✅  FIX COMPLETE")
+print("  FIX COMPLETE")
 print("=" * 50)
 print("NOW RUN:  python notebooks/03_rf_xgb.py")
 print("Expected: RF RMSE~18-22, XGB RMSE~15-19")

@@ -1,24 +1,3 @@
-# ================================================================
-# FILE    : notebooks/00_eda_all.py
-# COMMAND : python notebooks/00_eda_all.py
-# RUN FROM: PHM_FYP\
-# PURPOSE : Exploratory Data Analysis — ALL 3 DATASETS
-#           FD001, FD002, FD003
-#           Step 3 of ML Pipeline
-#
-# PRODUCES:
-#   notebooks/eda_01_rul_distribution.png
-#   notebooks/eda_02_sensor_boxplots.png
-#   notebooks/eda_03_correlation_heatmap.png
-#   notebooks/eda_04_sensor_trends.png
-#   notebooks/eda_05_constant_sensors.png
-#   notebooks/eda_06_engine_lifespans.png
-#   notebooks/eda_07_dataset_comparison.png
-#   notebooks/eda_08_fd002_operating_conditions.png
-#   notebooks/eda_09_fd003_fault_modes.png
-#   data/eda_summary_all.csv
-# ================================================================
-
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -31,10 +10,7 @@ warnings.filterwarnings('ignore')
 
 os.makedirs('notebooks', exist_ok=True)
 os.makedirs('data',      exist_ok=True)
-
-# ================================================================
 # LOAD ALL DATASETS
-# ================================================================
 print("=" * 65)
 print("EXPLORATORY DATA ANALYSIS — FD001 + FD002 + FD003")
 print("Step 3 of ML Pipeline")
@@ -65,9 +41,9 @@ print("\nLoading datasets...")
 train1, test1, rul1 = load_dataset('FD001')
 train2, test2, rul2 = load_dataset('FD002')
 train3, test3, rul3 = load_dataset('FD003')
-print("  ✅ FD001 loaded")
-print("  ✅ FD002 loaded")
-print("  ✅ FD003 loaded")
+print("   FD001 loaded")
+print("   FD002 loaded")
+print("   FD003 loaded")
 
 datasets = {
     'FD001': (train1, test1, rul1, '1 condition,  1 fault mode'),
@@ -81,9 +57,8 @@ COLORS = {
     'FD003': '#70AD47',
 }
 
-# ================================================================
 # DETECT CONSTANT SENSORS PER DATASET
-# ================================================================
+
 def get_constant_sensors(train_df, threshold=0.01):
     return [s for s in SENSOR_COLS
             if train_df[s].std() < threshold]
@@ -95,10 +70,8 @@ const3 = get_constant_sensors(train3)
 useful1 = [s for s in SENSOR_COLS if s not in const1]
 useful2 = [s for s in SENSOR_COLS if s not in const2]
 useful3 = [s for s in SENSOR_COLS if s not in const3]
-
-# ================================================================
 # PLOT 1 — DATASET COMPARISON TABLE
-# ================================================================
+
 print("\n[1/9] Dataset Comparison...")
 
 lifespans1 = train1.groupby('unit_nr')['time_cycles'].max()
@@ -141,7 +114,6 @@ axes[0].set_title('Dataset Size Comparison', fontweight='bold')
 axes[0].legend()
 axes[0].set_ylabel('Value (scaled where noted)')
 
-# Summary table
 table_data = [
     ['FD001', '100', '100', '20,631', '1', '1',
      str(len(const1)), str(len(useful1)),
@@ -183,11 +155,10 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_07_dataset_comparison.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_07_dataset_comparison.png")
+print("   Saved: notebooks/eda_07_dataset_comparison.png")
 
-# ================================================================
 # PLOT 2 — RUL DISTRIBUTION ALL 3 DATASETS
-# ================================================================
+
 print("[2/9] RUL Distributions (all datasets)...")
 
 fig, axes = plt.subplots(2, 3, figsize=(16, 8))
@@ -227,11 +198,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_01_rul_distribution.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_01_rul_distribution.png")
+print("   Saved: notebooks/eda_01_rul_distribution.png")
 
-# ================================================================
+
 # PLOT 3 — CONSTANT SENSOR DETECTION ALL DATASETS
-# ================================================================
+
 print("[3/9] Constant Sensor Detection (all datasets)...")
 
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
@@ -271,11 +242,10 @@ plt.close()
 print(f"  FD001 dropped: {const1}")
 print(f"  FD002 dropped: {const2}")
 print(f"  FD003 dropped: {const3}")
-print("  ✅ Saved: notebooks/eda_05_constant_sensors.png")
+print("   Saved: notebooks/eda_05_constant_sensors.png")
 
-# ================================================================
 # PLOT 4 — SENSOR BOXPLOTS FD001
-# ================================================================
+
 print("[4/9] Sensor Boxplots (FD001)...")
 
 fig, axes = plt.subplots(3, 5, figsize=(18, 10))
@@ -299,11 +269,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_02_sensor_boxplots.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_02_sensor_boxplots.png")
+print("   Saved: notebooks/eda_02_sensor_boxplots.png")
 
-# ================================================================
+
 # PLOT 5 — CORRELATION HEATMAPS ALL 3 DATASETS
-# ================================================================
+
 print("[5/9] Correlation Heatmaps (all datasets)...")
 
 fig, axes = plt.subplots(1, 3, figsize=(22, 7))
@@ -347,11 +317,10 @@ for name, corr in rul_correlations.items():
     top5 = corr.abs().sort_values(ascending=False).head(5)
     print(f"  {name} top sensors: "
           f"{', '.join([f'{s}({corr[s]:.2f})' for s in top5.index])}")
-print("  ✅ Saved: notebooks/eda_03_correlation_heatmap.png")
+print("   Saved: notebooks/eda_03_correlation_heatmap.png")
 
-# ================================================================
 # PLOT 6 — SENSOR DEGRADATION TRENDS FD001
-# ================================================================
+
 print("[6/9] Sensor Degradation Trends...")
 
 # Top 4 sensors by RUL correlation in FD001
@@ -384,11 +353,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_04_sensor_trends.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_04_sensor_trends.png")
+print("   Saved: notebooks/eda_04_sensor_trends.png")
 
-# ================================================================
+
 # PLOT 7 — ENGINE LIFESPANS ALL 3 DATASETS
-# ================================================================
+
 print("[7/9] Engine Lifespans (all datasets)...")
 
 fig, axes = plt.subplots(1, 3, figsize=(18, 5))
@@ -420,11 +389,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_06_engine_lifespans.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_06_engine_lifespans.png")
+print("   Saved: notebooks/eda_06_engine_lifespans.png")
 
-# ================================================================
+
 # PLOT 8 — FD002 OPERATING CONDITIONS (KEY CHALLENGE)
-# ================================================================
+
 print("[8/9] FD002 Operating Conditions Analysis...")
 
 fig, axes = plt.subplots(1, 3, figsize=(16, 5))
@@ -454,11 +423,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_08_fd002_operating_conditions.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_08_fd002_operating_conditions.png")
+print("   Saved: notebooks/eda_08_fd002_operating_conditions.png")
 
-# ================================================================
+
 # PLOT 9 — FD003 vs FD001 SENSOR COMPARISON (2 FAULT MODES)
-# ================================================================
+
 print("[9/9] FD003 vs FD001 Fault Mode Comparison...")
 
 fig, axes = plt.subplots(2, 3, figsize=(16, 8))
@@ -503,11 +472,11 @@ plt.tight_layout()
 plt.savefig('notebooks/eda_09_fd003_fault_modes.png',
              dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/eda_09_fd003_fault_modes.png")
+print("   Saved: notebooks/eda_09_fd003_fault_modes.png")
 
-# ================================================================
+
 # SAVE COMBINED EDA SUMMARY CSV
-# ================================================================
+
 rows = []
 for name, train, const, useful in [
         ('FD001', train1, const1, useful1),
@@ -525,11 +494,11 @@ for name, train, const, useful in [
         })
 
 pd.DataFrame(rows).to_csv('data/eda_summary_all.csv', index=False)
-print("\n  ✅ Saved: data/eda_summary_all.csv")
+print("\n   Saved: data/eda_summary_all.csv")
 
-# ================================================================
+
 # FINAL SUMMARY REPORT
-# ================================================================
+
 print("\n" + "=" * 65)
 print("EDA COMPLETE — FULL SUMMARY REPORT")
 print("=" * 65)
@@ -580,6 +549,6 @@ for p in plots:
     print(f"    {p}")
 
 print("=" * 65)
-print("✅  SCRIPT 00 EDA COMPLETE — ALL 3 DATASETS")
+print("  SCRIPT 00 EDA COMPLETE — ALL 3 DATASETS")
 print("=" * 65)
-print("NEXT COMMAND: python notebooks/01_data_cleaning.py")
+

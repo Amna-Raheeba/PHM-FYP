@@ -1,15 +1,3 @@
-# ================================================================
-# FILE    : notebooks/05_smote_vae.py
-# COMMAND : python notebooks/05_smote_vae.py
-# RUN FROM: PHM_FYP\
-# ================================================================
-# FIX APPLIED:
-#   Fine-tuning validation now splits by ENGINE ID instead of
-#   random window split. Synthetic samples (SMOTE/VAE) always
-#   go to training only — never to validation. Validation
-#   contains only windows from real held-out engines.
-# ================================================================
-
 import numpy as np
 import pandas as pd
 import os
@@ -35,16 +23,15 @@ tf.random.set_seed(42)
 os.makedirs('models',    exist_ok=True)
 os.makedirs('notebooks', exist_ok=True)
 
-# ----------------------------------------------------------------
+
 # LOAD DATA
-# ----------------------------------------------------------------
 required = ['data/X_train_seq.npy', 'data/y_train.npy',
             'data/X_test_seq.npy',  'data/y_test.npy',
             'data/engine_ids.npy',
             'models/lstm_final.keras']
 for f in required:
     if not os.path.exists(f):
-        print(f"❌ {f} not found.")
+        print(f" {f} not found.")
         if 'keras' in f:
             print("   Run Script 04 first.")
         else:
@@ -55,7 +42,7 @@ X_train    = np.load('data/X_train_seq.npy')
 y_train    = np.load('data/y_train.npy')
 X_test     = np.load('data/X_test_seq.npy')
 y_test     = np.load('data/y_test.npy')
-engine_ids = np.load('data/engine_ids.npy')   # ← NEW
+engine_ids = np.load('data/engine_ids.npy')  
 
 N_FEATURES = X_train.shape[2]
 SEQ_LEN    = X_train.shape[1]
@@ -64,9 +51,9 @@ print(f"Training data : {X_train.shape}")
 print(f"y_train range : {y_train.min():.0f} – {y_train.max():.0f}")
 print(f"Unique engines: {len(np.unique(engine_ids))}")
 
-# ----------------------------------------------------------------
+
 # ISOLATE NEAR-FAILURE WINDOWS
-# ----------------------------------------------------------------
+
 CRIT      = 30
 mask_crit = y_train < CRIT
 X_crit    = X_train[mask_crit]
@@ -75,9 +62,8 @@ y_crit    = y_train[mask_crit]
 print(f"\nCritical windows (RUL < {CRIT}): {len(X_crit)} / {len(X_train)} "
       f"({100*len(X_crit)/len(X_train):.1f}%)")
 
-# ----------------------------------------------------------------
 # SMOTE — blends two real near-failure windows
-# ----------------------------------------------------------------
+
 def smote_3d(X_min, y_min, n_syn, k=5):
     n = len(X_min)
     if n < 2:
@@ -101,15 +87,15 @@ n_smote = min(2000, max(0, len(X_train) - 2 * len(X_crit)))
 if n_smote > 0 and len(X_crit) > 1:
     print(f"\nCreating {n_smote} SMOTE synthetic samples...")
     X_smote, y_smote = smote_3d(X_crit, y_crit, n_smote)
-    print(f"  ✅ SMOTE done: {X_smote.shape}")
+    print(f"   SMOTE done: {X_smote.shape}")
 else:
     X_smote = np.empty((0, SEQ_LEN, N_FEATURES), dtype=np.float32)
     y_smote = np.empty(0, dtype=np.float32)
     print("  Skipping SMOTE (already balanced or too few samples)")
 
-# ----------------------------------------------------------------
+
 # VAE — generates brand new failure scenarios
-# ----------------------------------------------------------------
+
 LATENT_DIM = 8
 
 enc_inp   = layers.Input(shape=(SEQ_LEN, N_FEATURES))
@@ -181,18 +167,14 @@ if len(X_crit) >= 10:
 
     encoder.save('models/vae_encoder.keras')
     decoder.save('models/vae_decoder.keras')
-    print(f"  ✅ VAE generated : {X_vae.shape}")
-    print("  ✅ Saved: models/vae_encoder.keras, models/vae_decoder.keras")
+    print(f"   VAE generated : {X_vae.shape}")
+    print("   Saved: models/vae_encoder.keras, models/vae_decoder.keras")
 else:
     X_vae = np.empty((0, SEQ_LEN, N_FEATURES), dtype=np.float32)
     y_vae = np.empty(0, dtype=np.float32)
-    print("  ⚠️  Too few critical samples for VAE — skipping")
+    print("    Too few critical samples for VAE — skipping")
 
-# ----------------------------------------------------------------
-# COMBINE ORIGINAL + SMOTE + VAE
-# Synthetic samples get engine_id = 0 (placeholder)
-# They will go to TRAINING only — never to validation
-# ----------------------------------------------------------------
+
 parts_X   = [X_train]
 parts_y   = [y_train]
 parts_eng = [engine_ids]
@@ -217,24 +199,6 @@ print(f"  + SMOTE  : {len(X_smote)}")
 print(f"  + VAE    : {len(X_vae)}")
 print(f"  Total    : {len(X_aug)}")
 
-# ----------------------------------------------------------------
-# ENGINE-BASED VALIDATION SPLIT FOR FINE-TUNING  ← FIX APPLIED
-#
-# OLD CODE (caused double leakage):
-#   X_tr, X_val, y_tr, y_val = train_test_split(
-#       X_aug, y_aug, test_size=0.15, random_state=42)
-#
-# WHY IT WAS WRONG:
-#   1. Original sliding windows shared 29/30 cycles (overlap)
-#   2. SMOTE/VAE samples are mathematically derived from training
-#      windows — random split puts synthetic clones into val
-#   Both problems made validation loss look unrealistically good
-#
-# NEW CODE (engine-based):
-#   Validation = only windows from 20 real held-out engines
-#   Training   = remaining real engines + ALL synthetic samples
-#   Synthetic samples (engine_id=0) always stay in training
-# ----------------------------------------------------------------
 unique_real = np.unique(engine_ids)   # real engine IDs only (no 0s)
 np.random.seed(42)
 val_engines = np.random.choice(unique_real,
@@ -254,14 +218,12 @@ y_val = y_aug[val_mask]
 print(f"\nEngine-based validation split for fine-tuning:")
 print(f"  Training windows  : {len(X_tr)} (real + SMOTE + VAE)")
 print(f"  Validation windows: {len(X_val)} (real held-out engines only)")
-print(f"  Synthetic data in validation: 0 ✅")
+print(f"  Synthetic data in validation: 0 ")
 
-# ----------------------------------------------------------------
-# FINE-TUNE THE TRAINED LSTM
-# ----------------------------------------------------------------
+
 print("\nLoading trained LSTM for fine-tuning...")
 model = load_model('models/lstm_final.keras')
-print("  ✅ Loaded models/lstm_final.keras")
+print("   Loaded models/lstm_final.keras")
 
 model.compile(
     optimizer=Adam(learning_rate=0.0001),   # 10x smaller than original
@@ -284,9 +246,7 @@ model.fit(
     verbose=1
 )
 
-# ----------------------------------------------------------------
-# EVALUATE
-# ----------------------------------------------------------------
+
 def nasa_score(y_true, y_pred):
     e = y_pred - y_true
     return float(np.sum(np.where(e < 0,
@@ -312,11 +272,11 @@ print(f"  Base LSTM:       RMSE={base_rmse:.2f}, MAE={base_mae:.2f}, NASA={base_
 print(f"  Augmented LSTM:  RMSE={rmse_aug:.2f}, MAE={mae_aug:.2f}, NASA={ns_aug:.0f}")
 improvement = base_rmse - rmse_aug
 print(f"  Improvement:     {improvement:+.2f} RMSE cycles "
-      f"({'✅ improved' if improvement > 0 else '⚠️  no improvement'})")
+      f"({' improved' if improvement > 0 else '⚠️  no improvement'})")
 
 if rmse_aug < base_rmse:
     model.save('models/lstm_augmented.keras')
-    print("  ✅ Augmented model is better — saved as models/lstm_augmented.keras")
+    print("   Augmented model is better — saved as models/lstm_augmented.keras")
 else:
     import shutil
     shutil.copy('models/lstm_final.keras', 'models/lstm_augmented.keras')
@@ -325,9 +285,6 @@ else:
 np.save('data/lstm_aug_preds.npy', y_pred_aug)
 print("=" * 55)
 
-# ----------------------------------------------------------------
-# COMPARISON CHART
-# ----------------------------------------------------------------
 labels = ['Random Forest', 'XGBoost', 'LSTM (Base)', 'LSTM + FIE']
 rvals  = [22.0, 18.0, base_rmse, rmse_aug]
 
@@ -355,9 +312,8 @@ ax.legend(fontsize=8)
 plt.tight_layout()
 plt.savefig('notebooks/05_comparison.png', dpi=100, bbox_inches='tight')
 plt.close()
-print("  ✅ Saved: notebooks/05_comparison.png")
+print("   Saved: notebooks/05_comparison.png")
 
 print("\n" + "=" * 50)
-print("✅  SCRIPT 05 COMPLETE")
+print(" SCRIPT 05 COMPLETE")
 print("=" * 50)
-print("NEXT COMMAND:  python notebooks/06_shap.py")

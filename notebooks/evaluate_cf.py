@@ -1,28 +1,3 @@
-# ================================================================
-# FILE    : notebooks/evaluate_cf.py
-# COMMAND : python notebooks/evaluate_cf.py
-# RUN FROM: D:\PHM-FYP\
-# ================================================================
-# PURPOSE:
-# Evaluate generated counterfactual explanations from custom LSTM CF generator
-#
-# INPUT:
-#   - data/cf_raw.csv
-#
-# OUTPUT:
-#   - data/cf_metrics.csv
-#   - notebooks/validity.png
-#   - notebooks/proximity.png
-#   - notebooks/sparsity.png
-#   - notebooks/cf_quality.png
-#
-# METRICS:
-#   - Validity
-#   - Proximity
-#   - Sparsity
-#   - Diversity
-# ================================================================
-
 import os
 import warnings
 import numpy as np
@@ -32,9 +7,7 @@ import seaborn as sns
 
 warnings.filterwarnings("ignore")
 
-# ================================================================
-# CONFIG
-# ================================================================
+
 CF_FILE = "data/cf_raw.csv"
 OUTPUT_METRICS = "data/cf_metrics.csv"
 
@@ -43,16 +16,11 @@ PROXIMITY_PLOT = "notebooks/proximity.png"
 SPARSITY_PLOT = "notebooks/sparsity.png"
 QUALITY_PLOT = "notebooks/cf_quality.png"
 
-# ================================================================
-# PHASE 1
-# ================================================================
 print("=" * 70)
 print("PHASE 1 — COUNTERFACTUAL EVALUATION")
 print("=" * 70)
 
-# ================================================================
-# LOAD DATA
-# ================================================================
+
 def load_cf_data():
     print("\n[Phase 2] Loading counterfactual file...")
 
@@ -67,9 +35,7 @@ def load_cf_data():
     return df
 
 
-# ================================================================
-# DIVERSITY CALCULATION
-# ================================================================
+
 def compute_diversity(df):
     cf_cols = [c for c in df.columns if c.startswith("cf_")]
 
@@ -91,9 +57,6 @@ def compute_diversity(df):
     return float(np.mean(distances))
 
 
-# ================================================================
-# METRICS
-# ================================================================
 def evaluate_metrics(df):
     print("\n[Phase 3] Evaluating metrics...")
 
@@ -118,29 +81,20 @@ def evaluate_metrics(df):
     return metrics
 
 
-# ================================================================
-# SAVE METRICS
-# ================================================================
 def save_metrics(metrics):
     print("\n[Phase 4] Saving metrics...")
 
     metrics_df = pd.DataFrame([metrics])
     metrics_df.to_csv(OUTPUT_METRICS, index=False)
 
-    print(f"  ✅ Saved: {OUTPUT_METRICS}")
+    print(f"   Saved: {OUTPUT_METRICS}")
 
 
-# ================================================================
-# VISUALIZATION
-# ================================================================
 def create_visualizations(df):
     print("\n[Phase 5] Creating visualizations...")
 
     sns.set_style("whitegrid")
 
-    # ---------------------------
-    # Validity
-    # ---------------------------
     plt.figure(figsize=(6, 4))
     sns.countplot(x="validity", data=df, palette="viridis")
     plt.title("Counterfactual Validity")
@@ -150,9 +104,7 @@ def create_visualizations(df):
     plt.savefig(VALIDITY_PLOT)
     plt.close()
 
-    # ---------------------------
-    # Proximity
-    # ---------------------------
+ 
     plt.figure(figsize=(7, 4))
     sns.histplot(df["proximity"], bins=20, kde=True, color="blue")
     plt.title("Counterfactual Proximity Distribution")
@@ -161,9 +113,6 @@ def create_visualizations(df):
     plt.savefig(PROXIMITY_PLOT)
     plt.close()
 
-    # ---------------------------
-    # Sparsity
-    # ---------------------------
     plt.figure(figsize=(7, 4))
     sns.histplot(df["sparsity"], bins=10, kde=True, color="green")
     plt.title("Counterfactual Sparsity Distribution")
@@ -172,9 +121,7 @@ def create_visualizations(df):
     plt.savefig(SPARSITY_PLOT)
     plt.close()
 
-    # ---------------------------
-    # Combined Quality Plot
-    # ---------------------------
+   
     fig, axes = plt.subplots(1, 3, figsize=(18, 5))
 
     sns.boxplot(y=df["proximity"], ax=axes[0], color="skyblue")
@@ -190,37 +137,19 @@ def create_visualizations(df):
     plt.savefig(QUALITY_PLOT)
     plt.close()
 
-    print("  ✅ Plots saved successfully")
+    print("   Plots saved successfully")
 
 
-# ================================================================
-# MAIN
-# ================================================================
 if __name__ == "__main__":
 
-    # ------------------------------------------------------------
-    # Phase 2
-    # ------------------------------------------------------------
+  
     df = load_cf_data()
 
-    # ------------------------------------------------------------
-    # Phase 3
-    # ------------------------------------------------------------
     metrics = evaluate_metrics(df)
 
-    # ------------------------------------------------------------
-    # Phase 4
-    # ------------------------------------------------------------
     save_metrics(metrics)
-
-    # ------------------------------------------------------------
-    # Phase 5
-    # ------------------------------------------------------------
     create_visualizations(df)
 
-    # ------------------------------------------------------------
-    # Final Summary
-    # ------------------------------------------------------------
     print("\n" + "=" * 70)
     print("COUNTERFACTUAL EVALUATION SUMMARY")
     print("=" * 70)
@@ -236,6 +165,5 @@ if __name__ == "__main__":
     print(f"   - {SPARSITY_PLOT}")
     print(f"   - {QUALITY_PLOT}")
     print("=" * 70)
-    print("✅ EVALUATE_CF.PY COMPLETE")
-    print("NEXT → python notebooks/visualize_cf.py")
+    print(" EVALUATE_CF.PY COMPLETE")
     print("=" * 70)
